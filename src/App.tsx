@@ -4,6 +4,7 @@ import { SeoHead } from './components/SeoHead';
 import { ConsultationProvider } from './context/ConsultationContext';
 import { siteConfig } from './data/siteConfig';
 import { AboutPage } from './pages/AboutPage';
+import { CertificationsPage } from './pages/CertificationsPage';
 import { CollectionDetailPage } from './pages/CollectionDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { FounderPortfolioPage } from './pages/FounderPortfolioPage';
@@ -14,6 +15,7 @@ import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ProductsPage } from './pages/ProductsPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { ProjectGalleryPage } from './pages/ProjectGalleryPage';
+import { ReferencesPage } from './pages/ReferencesPage';
 
 function NotFoundPage() {
   return (
@@ -34,7 +36,7 @@ function NotFoundPage() {
       <section className="bg-warm-ivory py-section-sm md:py-section-lg">
         <div className="max-w-[1360px] mx-auto px-page-margin-mobile xl:px-gutter-xl flex flex-col items-start gap-gutter-md">
           <p className="font-body text-body-md text-ink-muted">
-            The route you requested does not exist. Explore our homepage, 8 product lines, kitchen collections, project gallery, or founder portfolio.
+            The route you requested does not exist. Explore our homepage, 8 product lines, credentials, tender references, or contact page.
           </p>
           <div className="flex flex-wrap gap-gutter-md">
             <Link
@@ -69,6 +71,8 @@ export function AppRoutes() {
           <Route path="/collections/:category" element={<CollectionDetailPage />} />
           <Route path="/projects" element={<ProjectGalleryPage />} />
           <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+          <Route path="/credentials" element={<CertificationsPage />} />
+          <Route path="/references" element={<ReferencesPage />} />
           <Route path="/founder" element={<FounderPortfolioPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<LegalPage mode="privacy" />} />

@@ -4,8 +4,10 @@ import { IconArrowForward } from '../components/Icons';
 import { ProductElevationSvg } from '../components/ProductElevationSvg';
 import { ResponsiveImage } from '../components/ResponsiveImage';
 import { Reveal } from '../components/Reveal';
+import { ScopeOfWorkTimeline } from '../components/ScopeOfWorkTimeline';
 import { SeoHead } from '../components/SeoHead';
 import { useConsultation } from '../context/ConsultationContext';
+import { approvedMakesReferences } from '../data/credentials';
 import { productOfferings } from '../data/products';
 import { siteConfig } from '../data/siteConfig';
 import { buildBreadcrumbSchema, buildOrganizationAndLocalBusinessGraph } from '../utils/schema';
@@ -212,10 +214,18 @@ export function ProductDetailPage() {
                   Browse 5 Kitchen Layouts
                 </Link>
               )}
+              <Link
+                to="/references#approved-makes"
+                className="font-label text-label-md text-charcoal uppercase border-b border-charcoal pb-0.5 hover:text-muted-bronze-text"
+              >
+                Approved-Makes Clauses ({approvedMakesReferences.length})
+              </Link>
             </div>
           </Reveal>
         </div>
       </section>
+
+      <ScopeOfWorkTimeline bgClass="bg-off-white" />
 
       {/* OTHER PRODUCT CATEGORIES */}
       <section className="bg-off-white py-section-sm md:py-section-lg border-b border-outline-subtle">

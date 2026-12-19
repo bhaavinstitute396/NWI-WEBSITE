@@ -21,9 +21,13 @@ export interface SiteConfig {
     href: string;
     digits: string;
   }>;
+  emails: Array<{
+    display: string;
+    href: string;
+  }>;
+  displayWebsite: string;
   authorizedPartners: string[];
   emailAddress: string;
-  emailPlaceholderDisplay: string;
   whatsappNumber: string;
   enquiryEndpoint: string;
   canonicalBaseUrl: string;
@@ -51,7 +55,7 @@ export const siteConfig: SiteConfig = {
   logoPath: '/images/company-logo.png',
   logoAlt: 'NWI HOMES™ — Neelkanth Wood Industries',
   footerTagline:
-    'Bespoke modular kitchens, wardrobes, designer flush doors, door frames, wire mesh shutters, vanity units, and office furniture crafted with 20 years of timber and plywood expertise.',
+    'NWI HOMES™ is the consumer-facing brand of Neelkanth Wood Industries — manufacturing modular kitchens, wardrobes, designer flush doors, wooden/panel/wire mesh doors, door frames, wire mesh shutters, vanity units, and office furniture.',
   address: {
     line1: 'Khasra No. 584,',
     line2: 'Village Hirankudna, Mundka,',
@@ -73,6 +77,17 @@ export const siteConfig: SiteConfig = {
       digits: '919891560245',
     },
   ],
+  emails: [
+    {
+      display: 'info@neelkanthwood.com',
+      href: 'mailto:info@neelkanthwood.com',
+    },
+    {
+      display: 'neelkanthwoodind@gmail.com',
+      href: 'mailto:neelkanthwoodind@gmail.com',
+    },
+  ],
+  displayWebsite: 'www.neelkanthwood.com',
   authorizedPartners: [
     'Kitply',
     'Greenply',
@@ -82,8 +97,7 @@ export const siteConfig: SiteConfig = {
     'Action Tesa',
     'Hafele',
   ],
-  emailAddress: (env.VITE_CONTACT_EMAIL || '').trim(),
-  emailPlaceholderDisplay: '[Official Email — Configure Prior to Launch]',
+  emailAddress: (env.VITE_CONTACT_EMAIL || 'info@neelkanthwood.com').trim(),
   whatsappNumber: (env.VITE_WHATSAPP_NUMBER || '919811211683').trim(),
   enquiryEndpoint: (env.VITE_ENQUIRY_ENDPOINT || '').trim(),
   canonicalBaseUrl: rawSiteUrl,

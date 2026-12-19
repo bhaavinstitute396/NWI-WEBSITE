@@ -57,7 +57,14 @@ export function LegalPage({ mode }: LegalPageProps) {
                 <h2 className="font-headline text-headline-md text-charcoal">3. Consent, Retention &amp; Rights (DPDP Act 2023)</h2>
                 <p className="font-body text-body-md text-ink-muted">
                   Enquiries require explicit affirmative consent via the form checkbox. You may withdraw consent, request correction, or request erasure of your enquiry data at any time by contacting us on {siteConfig.phones[0].display} / {siteConfig.phones[1].display} or via{' '}
-                  {siteConfig.emailAddress || siteConfig.emailPlaceholderDisplay}.
+                  <a href={siteConfig.emails[0].href} className="underline text-charcoal hover:text-muted-bronze-text">
+                    {siteConfig.emails[0].display}
+                  </a>{' '}
+                  /{' '}
+                  <a href={siteConfig.emails[1].href} className="underline text-charcoal hover:text-muted-bronze-text">
+                    {siteConfig.emails[1].display}
+                  </a>
+                  .
                 </p>
               </div>
               <div className="flex flex-col gap-gutter-xs">

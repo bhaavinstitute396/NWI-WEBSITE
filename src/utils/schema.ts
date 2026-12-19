@@ -25,6 +25,7 @@ export function buildOrganizationAndLocalBusinessGraph(extraNodes: Array<Record<
       },
     ],
     telephone: siteConfig.phones.map((p) => p.display),
+    email: siteConfig.emails.map((e) => e.display),
     address: {
       '@type': 'PostalAddress',
       streetAddress: `${siteConfig.address.line1} ${siteConfig.address.line2}`,

@@ -36,6 +36,8 @@ export function Header() {
   const isProducts =
     location.pathname.startsWith('/products') || location.pathname.startsWith('/collections');
   const isProjects = location.pathname.startsWith('/projects');
+  const isCredentials = location.pathname === '/credentials';
+  const isReferences = location.pathname === '/references';
   const isFounder = location.pathname === '/founder';
   const isContact = location.pathname === '/contact';
 
@@ -48,10 +50,11 @@ export function Header() {
   const navItems = [
     { label: 'Home', to: '/', active: isHome && !location.hash },
     { label: 'About Us', to: '/about', active: isAbout },
-    { label: 'Products & Services', to: '/products', active: isProducts },
-    { label: 'Modular Kitchens', to: '/collections', active: location.pathname.startsWith('/collections') },
-    { label: 'Our Projects', to: '/projects', active: isProjects },
-    { label: 'Founder / Designer', to: '/founder', active: isFounder },
+    { label: 'Products', to: '/products', active: isProducts },
+    { label: 'Projects', to: '/projects', active: isProjects },
+    { label: 'Credentials', to: '/credentials', active: isCredentials },
+    { label: 'References', to: '/references', active: isReferences },
+    { label: 'Founder', to: '/founder', active: isFounder },
     { label: 'Contact', to: '/contact', active: isContact },
   ];
 
@@ -152,6 +155,13 @@ export function Header() {
               {item.label}
             </Link>
           ))}
+          <Link
+            to="/collections"
+            onClick={() => setMobileOpen(false)}
+            className="font-label text-label-lg uppercase py-gutter-xs border-b border-outline-subtle text-charcoal"
+          >
+            Kitchen Collections
+          </Link>
           <button
             type="button"
             onClick={() => {

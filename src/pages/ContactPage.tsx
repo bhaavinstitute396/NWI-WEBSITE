@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ConsultationForm } from '../components/ConsultationForm';
 import { FaqSection } from '../components/FaqSection';
-import { IconMapPin, IconPhone } from '../components/Icons';
+import { IconArrowForward, IconMapPin, IconPhone } from '../components/Icons';
 import { Reveal } from '../components/Reveal';
 import { SeoHead } from '../components/SeoHead';
 import { WhatsAppButton } from '../components/WhatsAppButton';
@@ -32,7 +32,7 @@ export function ContactPage() {
     <>
       <SeoHead
         title={`Contact Us — ${siteConfig.brandName} (${siteConfig.companyName}) | Mundka, New Delhi`}
-        description={`Contact ${siteConfig.companyName} (${siteConfig.brandName}) at ${siteConfig.address.full}. Call ${siteConfig.phones[0].display} or ${siteConfig.phones[1].display}, or submit an online enquiry.`}
+        description={`Contact ${siteConfig.companyName} (${siteConfig.brandName}) at ${siteConfig.address.full}. Call ${siteConfig.phones[0].display} / ${siteConfig.phones[1].display}, email info@neelkanthwood.com, or book a consultation.`}
         canonicalPath="/contact"
         ogImage="/images/closing-cta-kitchen.webp"
         structuredData={structuredData}
@@ -67,7 +67,7 @@ export function ContactPage() {
                 {siteConfig.companyName}
               </h2>
               <p className="font-body text-body-sm text-ink-muted">
-                Brand: <strong>{siteConfig.brandName}</strong> · Established {siteConfig.establishedYear} ({siteConfig.experienceStatement})
+                Brand: <strong>{siteConfig.brandName}</strong> · Founded {siteConfig.establishedYear} ({siteConfig.experienceStatement})
               </p>
 
               <div className="flex items-start gap-gutter-sm border-t border-outline-subtle pt-gutter-md">
@@ -106,14 +106,21 @@ export function ContactPage() {
               </div>
 
               <div className="border-t border-outline-subtle pt-gutter-md flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-md text-charcoal uppercase">Email Address</span>
-                <p className="font-body text-body-sm text-ink-muted">
-                  {siteConfig.emailAddress || siteConfig.emailPlaceholderDisplay}
-                </p>
+                <span className="font-label text-label-md text-charcoal uppercase">Email &amp; Website</span>
+                {siteConfig.emails.map((email) => (
+                  <a
+                    key={email.href}
+                    href={email.href}
+                    className="font-body text-body-md text-charcoal hover:text-muted-bronze-text self-start break-all"
+                  >
+                    {email.display}
+                  </a>
+                ))}
+                <span className="font-body text-body-sm text-ink-muted pt-1">{siteConfig.displayWebsite}</span>
               </div>
 
               <div className="border-t border-outline-subtle pt-gutter-md grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm font-mono text-mono-sm text-ink-muted">
-                <div>GSTIN: {siteConfig.gstNumber}</div>
+                <div>GST: {siteConfig.gstNumber}</div>
                 <div>MSME: {siteConfig.msmeUdyamNumber}</div>
               </div>
 
@@ -122,6 +129,23 @@ export function ContactPage() {
                   variant="full"
                   message={`Hello ${siteConfig.brandName} (${siteConfig.companyName}), I would like to request a quote / site measurement.`}
                 />
+              </div>
+
+              <div className="border-t border-outline-subtle pt-gutter-md flex flex-wrap gap-gutter-md">
+                <Link
+                  to="/credentials"
+                  className="inline-flex items-center gap-gutter-xs font-label text-label-md text-charcoal uppercase hover:text-muted-bronze-text"
+                >
+                  <span>Certifications</span>
+                  <IconArrowForward className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  to="/references"
+                  className="inline-flex items-center gap-gutter-xs font-label text-label-md text-charcoal uppercase hover:text-muted-bronze-text"
+                >
+                  <span>Institutional References</span>
+                  <IconArrowForward className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
           </Reveal>

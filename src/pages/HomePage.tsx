@@ -13,77 +13,11 @@ import { useConsultation } from '../context/ConsultationContext';
 import { kitchenCollections } from '../data/collections';
 import { founderProfile } from '../data/founder';
 import { materialCategories } from '../data/materials';
+import { companyWhyChooseUsPillars, scopeOfWorkSteps } from '../data/credentials';
 import { generalFaqs, productOfferings } from '../data/products';
 import { projectCategories, projects, type ProjectCategory } from '../data/projects';
 import { siteConfig } from '../data/siteConfig';
 import { buildFaqSchema, buildOrganizationAndLocalBusinessGraph } from '../utils/schema';
-
-const whyChooseUsItems = [
-  {
-    index: '01',
-    title: 'Customized Kitchen Designs',
-    description:
-      'Every layout, height, and storage module is tailored to your room architecture and culinary habits.',
-  },
-  {
-    index: '02',
-    title: 'Space Optimization',
-    description:
-      'Clever corner systems, vertical pantries, and zoned drawers maximize every available millimeter.',
-  },
-  {
-    index: '03',
-    title: 'Quality Materials',
-    description:
-      'Moisture-resilient cores, refined veneers, and tactile shutters chosen for lasting performance.',
-  },
-  {
-    index: '04',
-    title: 'Modern Manufacturing',
-    description:
-      'Precision factory fabrication ensures clean joinery, seamless edge finishing, and consistent tolerances.',
-  },
-  {
-    index: '05',
-    title: 'Professional Installation',
-    description:
-      'Trained installation teams assemble, align, and calibrate every module cleanly on site.',
-  },
-  {
-    index: '06',
-    title: 'Attention to Every Detail',
-    description:
-      'From lighting channels to shutter reveals, every junction is inspected before handover.',
-  },
-];
-
-const processSteps = [
-  {
-    index: '01',
-    title: 'Consultation',
-    description: 'Understanding your lifestyle, functional requirements, and project budget.',
-  },
-  {
-    index: '02',
-    title: 'Space Planning',
-    description: 'Site measurements, ergonomic layout zoning, and electrical/plumbing mapping.',
-  },
-  {
-    index: '03',
-    title: '3D Design',
-    description: 'Visualizing finishes, lighting, and proportions before production begins.',
-  },
-  {
-    index: '04',
-    title: 'Manufacturing & Installation',
-    description: 'Precision modular fabrication followed by clean, scheduled on-site fitting.',
-  },
-  {
-    index: '05',
-    title: 'Final Handover',
-    description: 'Detailed finishing checks, hardware alignment, and project walkthrough.',
-  },
-];
 
 function clamp01(val: number): number {
   return Math.min(1, Math.max(0, val));
@@ -1035,18 +969,36 @@ export function HomePage() {
       <section id="why-us" className="bg-warm-ivory py-section-sm md:py-section-lg">
         <div className="max-w-[1360px] mx-auto px-page-margin-mobile xl:px-gutter-xl">
           <Reveal>
-            <div className="max-w-2xl mb-gutter-xl md:mb-gutter-2xl flex flex-col gap-gutter-xs md:gap-gutter-sm">
-              <span className="font-label text-label-md md:text-label-lg text-muted-bronze-text uppercase">
-                Our Commitment
-              </span>
-              <h2 className="font-display text-display-lg-mobile md:text-display-lg text-charcoal">
-                Thoughtful Design. Reliable Execution.
-              </h2>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl md:mb-gutter-2xl">
+              <div className="max-w-2xl flex flex-col gap-gutter-xs md:gap-gutter-sm">
+                <span className="font-label text-label-md md:text-label-lg text-muted-bronze-text uppercase">
+                  Our Commitment
+                </span>
+                <h2 className="font-display text-display-lg-mobile md:text-display-lg text-charcoal">
+                  Thoughtful Design. Reliable Execution.
+                </h2>
+              </div>
+              <div className="flex flex-wrap gap-gutter-md shrink-0">
+                <Link
+                  to="/credentials"
+                  className="inline-flex items-center gap-gutter-xs font-label text-label-md text-charcoal uppercase border-b border-charcoal pb-gutter-xs hover:text-muted-bronze-text hover:border-muted-bronze-text"
+                >
+                  <span>Certifications &amp; Credentials</span>
+                  <IconArrowForward className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  to="/references"
+                  className="inline-flex items-center gap-gutter-xs font-label text-label-md text-charcoal uppercase border-b border-charcoal pb-gutter-xs hover:text-muted-bronze-text hover:border-muted-bronze-text"
+                >
+                  <span>Tender &amp; Approved-Makes Refs</span>
+                  <IconArrowForward className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
           </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-gutter-2xl gap-y-gutter-lg md:gap-y-gutter-xl border-t border-outline-subtle pt-gutter-lg md:pt-gutter-2xl">
-            {whyChooseUsItems.map((item, idx) => (
+            {companyWhyChooseUsPillars.map((item, idx) => (
               <Reveal key={item.index} delayMs={(idx % 3) * 80} className="min-w-0">
                 <div className="flex flex-col gap-gutter-xs md:gap-gutter-sm">
                   <span className="font-mono text-mono-sm text-muted-bronze-text">{item.index}</span>
@@ -1059,27 +1011,36 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 10 – HOW WE WORK */}
+      {/* SECTION 10 – COMPLETE 10-STEP SCOPE OF WORK */}
       <section id="process" className="bg-deep-olive text-on-deep-olive py-section-sm md:py-section-lg">
         <div className="max-w-[1360px] mx-auto px-page-margin-mobile xl:px-gutter-xl">
           <Reveal>
-            <div className="max-w-2xl mb-gutter-xl md:mb-gutter-2xl flex flex-col gap-gutter-xs md:gap-gutter-sm">
-              <span className="font-label text-label-md md:text-label-lg text-olive-container uppercase">
-                Our Process
-              </span>
-              <h2 className="font-display text-display-lg-mobile md:text-display-lg text-off-white">
-                From Your Vision to Your Dream Kitchen.
-              </h2>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl md:mb-gutter-2xl">
+              <div className="max-w-2xl flex flex-col gap-gutter-xs md:gap-gutter-sm">
+                <span className="font-label text-label-md md:text-label-lg text-olive-container uppercase">
+                  Complete Scope of Work
+                </span>
+                <h2 className="font-display text-display-lg-mobile md:text-display-lg text-off-white">
+                  Ten Disciplined Stages From Inspection to Handover.
+                </h2>
+              </div>
+              <Link
+                to="/credentials#quality-assurance"
+                className="inline-flex items-center gap-gutter-xs font-label text-label-md text-olive-container uppercase border-b border-olive-container/60 pb-gutter-xs hover:text-off-white hover:border-off-white shrink-0"
+              >
+                <span>Quality Assurance &amp; Certificates</span>
+                <IconArrowForward className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-lg md:gap-gutter-xl border-t border-olive-container/30 pt-gutter-lg md:pt-gutter-2xl">
-            {processSteps.map((step, idx) => (
-              <Reveal key={step.index} delayMs={idx * 80} className="min-w-0">
+            {scopeOfWorkSteps.map((step, idx) => (
+              <Reveal key={step.stepNumber} delayMs={(idx % 5) * 60} className="min-w-0">
                 <div className="flex flex-col gap-gutter-xs md:gap-gutter-sm">
-                  <span className="font-mono text-mono-sm text-olive-container">{step.index}</span>
-                  <h3 className="font-title text-title-md md:text-title-lg text-off-white">{step.title}</h3>
-                  <p className="font-body text-body-sm text-warm-ivory">{step.description}</p>
+                  <span className="font-mono text-mono-sm text-olive-container">{step.stepNumber}</span>
+                  <h3 className="font-title text-title-md text-off-white">{step.title}</h3>
+                  <p className="font-body text-body-sm text-warm-ivory/90">{step.description}</p>
                 </div>
               </Reveal>
             ))}

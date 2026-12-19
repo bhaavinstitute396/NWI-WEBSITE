@@ -40,19 +40,16 @@ export function Footer() {
               {siteConfig.footerTagline}
             </p>
             <div className="flex flex-col gap-1 font-mono text-mono-sm text-warm-taupe">
-              <span>{siteConfig.companyName} · Est. {siteConfig.establishedYear}</span>
-              <span>GSTIN: {siteConfig.gstNumber}</span>
+              <span>{siteConfig.companyName} · {siteConfig.brandName} · Est. {siteConfig.establishedYear}</span>
+              <span>GST: {siteConfig.gstNumber}</span>
               <span>MSME Udyam: {siteConfig.msmeUdyamNumber}</span>
             </div>
           </div>
 
           <div className="lg:col-span-2 flex flex-col gap-gutter-sm">
             <span className="font-label text-label-md text-warm-taupe uppercase mb-gutter-xs">
-              Quick Links
+              Company &amp; Credentials
             </span>
-            <Link to="/" className="font-body text-body-sm text-warm-ivory/80 hover:text-off-white">
-              Home
-            </Link>
             <Link to="/about" className="font-body text-body-sm text-warm-ivory/80 hover:text-off-white">
               About Us
             </Link>
@@ -60,7 +57,13 @@ export function Footer() {
               Products &amp; Services
             </Link>
             <Link to="/projects" className="font-body text-body-sm text-warm-ivory/80 hover:text-off-white">
-              Project Gallery
+              Projects
+            </Link>
+            <Link to="/credentials" className="font-body text-body-sm text-warm-ivory/80 hover:text-off-white">
+              Certifications &amp; Credentials
+            </Link>
+            <Link to="/references" className="font-body text-body-sm text-warm-ivory/80 hover:text-off-white">
+              Government &amp; Institutional References
             </Link>
             <Link to="/founder" className="font-body text-body-sm text-warm-ivory/80 hover:text-off-white">
               Founder / Designer
@@ -112,15 +115,18 @@ export function Footer() {
                 </a>
               ))}
             </div>
-            <p className="font-body text-body-sm text-warm-ivory/75">
-              {siteConfig.emailAddress ? (
-                <a href={`mailto:${siteConfig.emailAddress}`} className="hover:text-off-white">
-                  {siteConfig.emailAddress}
+            <div className="flex flex-col gap-1">
+              {siteConfig.emails.map((email) => (
+                <a
+                  key={email.href}
+                  href={email.href}
+                  className="font-body text-body-sm text-warm-ivory/85 hover:text-off-white self-start break-all"
+                >
+                  {email.display}
                 </a>
-              ) : (
-                siteConfig.emailPlaceholderDisplay
-              )}
-            </p>
+              ))}
+              <span className="font-body text-body-sm text-warm-ivory/75">{siteConfig.displayWebsite}</span>
+            </div>
             <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
               <WhatsAppButton variant="link" label="WhatsApp" />
               {siteConfig.social.instagram && (

@@ -34,6 +34,8 @@ const routes = [
   '/projects/contemporary-travertine-suite',
   '/projects/waterfall-island-penthouse',
   '/projects/parallel-smoked-oak-galley',
+  '/credentials',
+  '/references',
   '/founder',
   '/contact',
   '/privacy',

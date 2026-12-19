@@ -6,6 +6,7 @@ import { IconArrowForward } from '../components/Icons';
 import { ProductElevationSvg } from '../components/ProductElevationSvg';
 import { ResponsiveImage } from '../components/ResponsiveImage';
 import { Reveal } from '../components/Reveal';
+import { ScopeOfWorkTimeline } from '../components/ScopeOfWorkTimeline';
 import { SeoHead } from '../components/SeoHead';
 import { useConsultation } from '../context/ConsultationContext';
 import { generalFaqs, productGroups, productOfferings, type ProductGroup } from '../data/products';
@@ -186,7 +187,9 @@ export function ProductsPage() {
         </div>
       </section>
 
-      <FaqSection headline="Products, Boards &amp; Execution Questions." items={generalFaqs} bgClass="bg-off-white" />
+      <ScopeOfWorkTimeline bgClass="bg-off-white" />
+
+      <FaqSection headline="Products, Boards &amp; Execution Questions." items={generalFaqs} bgClass="bg-warm-ivory" />
 
       <ClosingConsultationBanner
         eyebrow="Custom Fabrication · New Delhi"
