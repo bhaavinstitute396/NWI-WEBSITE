@@ -1,0 +1,36 @@
+# NWI HOMES™ — Neelkanth Wood Industries
+
+> Custom modular kitchens, wardrobes, designer flush doors, wooden/panel/wire-mesh doors, door frames, wire mesh shutters, vanity units, and office furniture manufactured in Mundka, New Delhi.
+
+## Company Identity
+- **Brand Name:** NWI HOMES™
+- **Legal Entity:** NEELKANTH WOOD INDUSTRIES
+- **Established:** 2020 (backed by 20 years of experience in dealing with timber and plywood)
+- **GSTIN:** 07AMVPM786H1Z3
+- **MSME Udyam Number:** DL-06-0069399
+- **Address:** Khasra No. 584, Village Hirankudna, Mundka, New Delhi – 110041, India
+- **Telephone:** +91 9811211683, +91 9891560245
+
+## Authorized Channel Partner Brands
+Kitply, Greenply, Archidply, Duroply, Hettich, Action Tesa, Hafele
+
+## Core Product & Service Categories
+- Modular Kitchens (`/collections` and `/products/modular-kitchens`) — L-Shaped, Island, U-Shaped, Parallel, Straight
+- Wardrobes (`/products/wardrobes`)
+- Designer Flush Doors (`/products/designer-flush-doors`)
+- Wooden / Flush / Panel / Wire Mesh Doors (`/products/wooden-panel-wire-mesh-doors`)
+- Door Frames (`/products/door-frames`)
+- Wire Mesh Shutters (`/products/wire-mesh-shutters`)
+- Vanity Units (`/products/vanity-units`)
+- Office Furniture (`/products/office-furniture`)
+
+## Key Pages
+- Home: `/`
+- About Us: `/about`
+- Products & Services: `/products`
+- Kitchen Collections: `/collections`
+- Project Gallery: `/projects`
+- Founder & Principal Designer Portfolio: `/founder`
+- Contact Us: `/contact`
+- Privacy Policy: `/privacy`
+- Terms & Conditions: `/terms`

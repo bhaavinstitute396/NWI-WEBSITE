@@ -1,0 +1,303 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Atelier Forma Design Tokens */
+  --af-warm-ivory: #F7F5F0;
+  --af-off-white: #FFFFFF;
+  --af-charcoal: #252525;
+  --af-deep-olive: #41463B;
+  --af-warm-taupe: #B7A995;
+  --af-muted-bronze: #A58A68;
+  --af-muted-bronze-text: #725A3C;
+  --af-ivory-container: #F2F1EC;
+  --af-taupe-container: #E4E2DD;
+  --af-olive-container: #E0E4D5;
+  --af-outline-subtle: #C8C6C2;
+  --af-ink-muted: #5F5E5E;
+
+  --af-ease-state: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --af-ease-zoom: cubic-bezier(0.16, 1, 0.3, 1);
+  --af-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--af-warm-ivory);
+    color: var(--af-charcoal);
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  blockquote,
+  li,
+  dt,
+  dd {
+    overflow-wrap: break-word;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.ba-slider-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  cursor: ew-resize;
+}
+
+.ba-slider-range::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+/* =========================================================
+   ARCHITECTURAL MOTION SYSTEM (Restrained, Zero Layout Shift)
+   ========================================================= */
+
+@keyframes afHeroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes afHeroImageCinematic {
+  from {
+    opacity: 0.78;
+    transform: scale(1.055);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes afCrossFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes afDrawerSlide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes afModalFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes afHairlinePulse {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scaleX(1.25);
+    opacity: 1;
+  }
+}
+
+.af-hero-image {
+  animation: afHeroImageCinematic 1350ms var(--af-ease-zoom) both;
+  will-change: transform, opacity;
+}
+
+.af-hero-stagger-1 {
+  animation: afHeroFadeUp 700ms var(--af-ease-enter) 80ms both;
+}
+
+.af-hero-stagger-2 {
+  animation: afHeroFadeUp 820ms var(--af-ease-enter) 180ms both;
+}
+
+.af-hero-stagger-3 {
+  animation: afHeroFadeUp 800ms var(--af-ease-enter) 300ms both;
+}
+
+.af-hero-stagger-4 {
+  animation: afHeroFadeUp 760ms var(--af-ease-enter) 420ms both;
+}
+
+.af-hero-stagger-5 {
+  animation: afHeroFadeUp 720ms var(--af-ease-enter) 540ms both;
+}
+
+.af-hairline-pulse {
+  transform-origin: left center;
+  animation: afHairlinePulse 2800ms var(--af-ease-state) infinite;
+}
+
+.af-crossfade {
+  animation: afCrossFade 420ms var(--af-ease-enter) both;
+}
+
+.af-drawer-enter {
+  animation: afDrawerSlide 260ms var(--af-ease-enter) both;
+}
+
+.af-modal-enter {
+  animation: afModalFade 280ms var(--af-ease-enter) both;
+}
+
+/* Scroll reveal surface (SSR-safe: visible until hydrated below fold) */
+.af-reveal {
+  transition:
+    opacity 680ms var(--af-ease-enter),
+    transform 680ms var(--af-ease-enter);
+  transition-delay: var(--af-reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.af-reveal[data-reveal='hidden'] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+}
+
+.af-reveal[data-reveal='visible'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Image plane reveal */
+.af-reveal-image {
+  transition:
+    opacity 820ms var(--af-ease-zoom),
+    transform 820ms var(--af-ease-zoom);
+  transition-delay: var(--af-reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.af-reveal-image[data-reveal='hidden'] {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.af-reveal-image[data-reveal='visible'] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Editorial link underline draw */
+.af-link-underline {
+  position: relative;
+}
+
+.af-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms var(--af-ease-state);
+}
+
+.af-link-underline:hover::after,
+.af-link-underline[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+.af-hero-sticky-track {
+  height: 122svh;
+  min-height: 760px;
+}
+
+@media (min-width: 768px) {
+  .af-hero-sticky-track {
+    height: 155svh;
+    min-height: 920px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-hero-sticky-track {
+    height: auto !important;
+    min-height: 100svh !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .af-hero-image,
+  .af-hero-stagger-1,
+  .af-hero-stagger-2,
+  .af-hero-stagger-3,
+  .af-hero-stagger-4,
+  .af-hero-stagger-5,
+  .af-hairline-pulse,
+  .af-crossfade,
+  .af-drawer-enter,
+  .af-modal-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .af-reveal[data-reveal='hidden'],
+  .af-reveal-image[data-reveal='hidden'] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
