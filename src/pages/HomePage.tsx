@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
 import { ConsultationForm } from '../components/ConsultationForm';
+import { DocumentLightbox } from '../components/DocumentLightbox';
 import { FaqSection } from '../components/FaqSection';
 import { IconArrowForward } from '../components/Icons';
 import { ResponsiveImage } from '../components/ResponsiveImage';
@@ -13,10 +14,16 @@ import { useConsultation } from '../context/ConsultationContext';
 import { kitchenCollections } from '../data/collections';
 import { founderProfile } from '../data/founder';
 import { materialCategories } from '../data/materials';
-import { companyWhyChooseUsPillars, scopeOfWorkSteps } from '../data/credentials';
+import {
+  companyWhyChooseUsPillars,
+  completedProjectCertifications,
+  scopeOfWorkSteps,
+  type DocumentPreviewItem,
+} from '../data/credentials';
 import { generalFaqs, productOfferings } from '../data/products';
 import { projectCategories, projects, type ProjectCategory } from '../data/projects';
 import { siteConfig } from '../data/siteConfig';
+import { withBase } from '../utils/assetUrl';
 import { buildFaqSchema, buildOrganizationAndLocalBusinessGraph } from '../utils/schema';
 
 function clamp01(val: number): number {
@@ -42,6 +49,7 @@ function getSectionProgress(el: HTMLElement, vh: number): number {
 export function HomePage() {
   const { openModal } = useConsultation();
   const [activeProjectFilter, setActiveProjectFilter] = useState<'all' | ProjectCategory>('all');
+  const [activeDoc, setActiveDoc] = useState<DocumentPreviewItem | null>(null);
 
   // Hero sticky refs
   const heroSectionRef = useRef<HTMLElement | null>(null);
@@ -303,7 +311,7 @@ export function HomePage() {
         title={`${siteConfig.brandName} — Modular Kitchens, Wardrobes & Doors | ${siteConfig.companyName}`}
         description={`Bespoke modular kitchens, wardrobes, designer flush doors, wooden & panel doors, door frames, wire mesh shutters, vanity units & office furniture by ${siteConfig.brandName} (${siteConfig.companyName}), Mundka, New Delhi.`}
         canonicalPath="/"
-        ogImage="/images/hero-kitchen.webp"
+        ogImage="/images/gbp/kitchen-granite-hero.webp"
         structuredData={structuredData}
       />
 
@@ -316,14 +324,14 @@ export function HomePage() {
         {/* Stationary Sticky Kitchen Image Stage */}
         <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
           <ResponsiveImage
-            src="/images/hero-kitchen.png"
-            alt="Modern architectural bespoke modular kitchen crafted by NWI HOMES"
-            width={1376}
-            height={768}
+            src="/images/gbp/kitchen-granite-hero.jpg"
+            alt="Bespoke NWI HOMES™ modular kitchen site installation with granite waterfall island and handleless cabinetry"
+            width={1280}
+            height={960}
             sizes="100vw"
             loading="eager"
             decoding="async"
-            className="af-hero-image w-full h-full object-cover"
+            className="af-hero-image w-full h-full object-cover object-center"
           />
           <div
             ref={heroOverlayRef}
@@ -494,7 +502,7 @@ export function HomePage() {
                           sizes={isRowOne ? '(max-width: 1024px) 100vw, 55vw' : '(max-width: 1024px) 100vw, 33vw'}
                           loading="lazy"
                           decoding="async"
-                          className={`w-full ${imgHeight} object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-[1.035]`}
+                          className={`w-full ${imgHeight} object-cover ${collection.imageObjectPosition || 'object-center'} transition-transform duration-image-zoom ease-image-zoom group-hover:scale-[1.035]`}
                         />
                       </div>
                     </Link>
@@ -921,12 +929,12 @@ export function HomePage() {
                       <ResponsiveImage
                         src={project.heroImage}
                         alt={project.heroAlt}
-                        width={1200}
-                        height={896}
+                        width={project.heroImageWidth || 1200}
+                        height={project.heroImageHeight || 896}
                         sizes="(max-width: 768px) 100vw, 33vw"
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-56 sm:h-72 object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-[1.035]"
+                        className={`w-full h-56 sm:h-72 object-cover ${project.heroObjectPosition || 'object-center'} transition-transform duration-image-zoom ease-image-zoom group-hover:scale-[1.035]`}
                       />
                     </div>
                   </Link>
@@ -1116,6 +1124,94 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* SECTION 11B – TRUSTED PROJECT EXPERIENCE (Verified AIIMS Jodhpur & IISER Bhopal Credentials) */}
+      <section id="trusted-experience" className="bg-warm-ivory py-section-sm md:py-section-lg border-t border-outline-subtle">
+        <div className="max-w-[1360px] mx-auto px-page-margin-mobile xl:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <Reveal className="max-w-2xl flex flex-col gap-gutter-xs">
+              <span className="font-label text-label-md md:text-label-lg text-muted-bronze-text uppercase">
+                Verified Completion Records
+              </span>
+              <h2 className="font-display text-display-lg-mobile md:text-display-lg text-charcoal text-balance">
+                Trusted Project Experience.
+              </h2>
+              <p className="font-body text-body-md text-ink-muted text-pretty">
+                Documented modular kitchen, wardrobe, and vanity execution backed by original completion certificates from principal contracting firms.
+              </p>
+            </Reveal>
+            <Reveal delayMs={100}>
+              <Link
+                to="/projects#completed-certifications"
+                className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-charcoal uppercase border-b border-charcoal pb-gutter-xs hover:text-muted-bronze-text hover:border-muted-bronze-text group"
+              >
+                <span>Explore Our Project Credentials</span>
+                <IconArrowForward className="w-4 h-4 transition-transform duration-state-change group-hover:translate-x-1" />
+              </Link>
+            </Reveal>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+            {completedProjectCertifications
+              .filter((item) => item.featuredOnHomepage)
+              .map((project, idx) => (
+                <Reveal key={project.id} delayMs={idx * 90} className="flex min-w-0">
+                  <article className="w-full bg-off-white border border-outline-subtle p-gutter-lg flex flex-col sm:flex-row gap-gutter-lg items-start justify-between">
+                    <button
+                      type="button"
+                      onClick={() => setActiveDoc(project.primaryCertificate)}
+                      className="w-full sm:w-40 shrink-0 border border-outline-subtle bg-ivory-container overflow-hidden group text-left"
+                      aria-label={`Inspect Completion Certificate for ${project.shortName}`}
+                    >
+                      <img
+                        src={withBase(project.primaryCertificate.thumbSrc)}
+                        alt={`${project.shortName} Completion Certificate`}
+                        width={400}
+                        height={540}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-52 object-cover object-top transition-transform duration-image-zoom ease-image-zoom group-hover:scale-[1.03]"
+                      />
+                    </button>
+
+                    <div className="flex-1 min-w-0 flex flex-col justify-between gap-gutter-md">
+                      <div className="flex flex-col gap-gutter-xs">
+                        <span className="font-label text-[11px] text-muted-bronze-text uppercase">
+                          Completion Year: {project.completionYear} · Client: {project.issuingContractor}
+                        </span>
+                        <h3 className="font-headline text-headline-md text-charcoal">
+                          {project.shortName}
+                        </h3>
+                        <p className="font-body text-body-sm text-charcoal font-medium">
+                          {project.workCategory}
+                        </p>
+                        <p className="font-body text-[13px] text-ink-muted text-pretty">
+                          Certified Completed Value: <strong>{project.certifiedWorkValueShort}</strong> (Certificate dated {project.completionCertificateDate}).
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs border-t border-outline-subtle">
+                        <button
+                          type="button"
+                          onClick={() => setActiveDoc(project.primaryCertificate)}
+                          className="px-gutter-md py-gutter-xs bg-deep-olive text-on-deep-olive font-label text-[11px] uppercase rounded-xs hover:bg-charcoal transition-colors duration-state-change"
+                        >
+                          View Certificate
+                        </button>
+                        <Link
+                          to="/projects#completed-certifications"
+                          className="px-gutter-md py-gutter-xs border border-charcoal text-charcoal font-label text-[11px] uppercase rounded-xs hover:bg-charcoal hover:text-off-white transition-colors duration-state-change"
+                        >
+                          Explore Credentials
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 12 – CLIENT TESTIMONIALS (Scroll-based entrance + crossfade carousel) */}
       <section ref={testimonialSectionRef} id="testimonials" className="bg-off-white py-section-sm md:py-section-lg overflow-x-clip">
         <div className="max-w-[1360px] mx-auto px-page-margin-mobile xl:px-gutter-xl">
@@ -1128,6 +1224,8 @@ export function HomePage() {
       </section>
 
       <FaqSection headline="Answers Before Your Consultation." items={generalFaqs} bgClass="bg-warm-ivory" />
+
+      <DocumentLightbox doc={activeDoc} onClose={() => setActiveDoc(null)} />
 
       {/* SECTION 13 – CONSULTATION CTA (Cinematic backdrop parallax + staggered finishing entrance) */}
       <section ref={contactSectionRef} id="contact" className="relative py-section-sm md:py-section-lg bg-charcoal overflow-hidden">

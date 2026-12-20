@@ -8,8 +8,11 @@ import { SeoHead } from '../components/SeoHead';
 import {
   companyCertificates,
   companyProfileDocument,
+  companyRegistrations,
+  completedProjectCertifications,
   qualityClauseDocument,
   qualityDocumentationRequirements,
+  trademarkApplicationRecord,
   type DocumentPreviewItem,
 } from '../data/credentials';
 import { siteConfig } from '../data/siteConfig';
@@ -63,54 +66,242 @@ export function CertificationsPage() {
         </div>
       </section>
 
-      {/* STATUTORY REGISTRATIONS SUMMARY */}
-      <section className="bg-warm-ivory py-section-sm md:py-section-lg border-b border-outline-subtle">
+      {/* COMPANY REGISTRATIONS & IDENTITY */}
+      <section id="registrations" className="bg-warm-ivory py-section-sm md:py-section-lg border-b border-outline-subtle">
         <div className="max-w-[1360px] mx-auto px-page-margin-mobile xl:px-gutter-xl flex flex-col gap-gutter-xl">
           <Reveal className="max-w-3xl flex flex-col gap-gutter-xs">
             <span className="font-label text-label-md text-muted-bronze-text uppercase">
-              Statutory Entity Records
+              Company Registrations &amp; Identity
             </span>
             <h2 className="font-display text-display-lg-mobile md:text-display-lg text-charcoal">
-              Registered Legal &amp; Tax Identification.
+              Statutory Legal &amp; Tax Registrations.
             </h2>
-            <p className="font-body text-body-md text-ink-muted">
-              Only verified registration numbers are listed below. Original GST and MSME Udyam PDF scans are kept unpublished until original certificates are uploaded.
+            <p className="font-body text-body-md text-ink-muted text-pretty">
+              Verified statutory records for {siteConfig.companyName} ({siteConfig.brandName}), accompanied by original redacted document scans for inspection and download.
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-            <div className="bg-off-white border border-outline-subtle p-gutter-lg flex flex-col gap-gutter-sm">
-              <span className="font-label text-label-md text-muted-bronze-text uppercase">Legal Entity &amp; Trademark</span>
-              <h3 className="font-headline text-headline-md text-charcoal">{siteConfig.companyName}</h3>
-              <p className="font-body text-body-sm text-ink-muted">
-                Consumer Brand: <strong>{siteConfig.brandName}</strong> · Founded {siteConfig.establishedYear} ({siteConfig.experienceStatement})
-              </p>
-            </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+            {/* GST REGISTRATION CARD */}
+            <article className="bg-off-white border border-outline-subtle p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div className="flex flex-col sm:flex-row gap-gutter-md items-start">
+                <button
+                  type="button"
+                  onClick={() => setActiveDoc(companyRegistrations.gst.certificateDoc)}
+                  className="w-full sm:w-36 shrink-0 border border-outline-subtle bg-ivory-container overflow-hidden group text-left"
+                  aria-label="Preview Form GST REG-06 Certificate"
+                >
+                  <img
+                    src={withBase(companyRegistrations.gst.certificateDoc.thumbSrc)}
+                    alt="Form GST REG-06 Certificate preview"
+                    width={520}
+                    height={700}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-44 object-cover object-top transition-transform duration-image-zoom ease-image-zoom group-hover:scale-[1.03]"
+                  />
+                </button>
+                <div className="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                  <span className="font-label text-label-md text-muted-bronze-text uppercase">
+                    GST Registration
+                  </span>
+                  <h3 className="font-headline text-headline-md text-charcoal">
+                    {companyRegistrations.gst.tradeName}
+                  </h3>
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-md gap-y-2 pt-gutter-xs border-t border-outline-subtle text-body-sm">
+                    <div>
+                      <dt className="font-label text-[10px] text-ink-muted uppercase">Legal Name</dt>
+                      <dd className="font-body text-charcoal">{companyRegistrations.gst.legalName}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-label text-[10px] text-ink-muted uppercase">Constitution</dt>
+                      <dd className="font-body text-charcoal">{companyRegistrations.gst.constitution}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-label text-[10px] text-ink-muted uppercase">GSTIN</dt>
+                      <dd className="font-mono text-charcoal font-medium">{companyRegistrations.gst.gstin}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-label text-[10px] text-ink-muted uppercase">Effective From</dt>
+                      <dd className="font-body text-charcoal">{companyRegistrations.gst.effectiveFrom}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
 
-            <div className="bg-off-white border border-outline-subtle p-gutter-lg flex flex-col justify-between gap-gutter-sm">
-              <div>
-                <span className="font-label text-label-md text-muted-bronze-text uppercase">GST Registration Number</span>
-                <p className="font-mono text-title-lg text-charcoal mt-gutter-xs">{siteConfig.gstNumber}</p>
-                <p className="font-body text-body-sm text-ink-muted mt-gutter-xs">
-                  Goods and Services Tax registration on record for {siteConfig.companyName}.
+              <div className="pt-gutter-sm border-t border-outline-subtle flex flex-wrap items-center gap-gutter-sm">
+                <button
+                  type="button"
+                  onClick={() => setActiveDoc(companyRegistrations.gst.certificateDoc)}
+                  className="px-gutter-md py-gutter-xs bg-deep-olive text-on-deep-olive font-label text-[11px] uppercase rounded-xs hover:bg-charcoal transition-colors duration-state-change"
+                >
+                  View GST REG-06
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveDoc(companyRegistrations.gst.annexureADoc)}
+                  className="px-gutter-md py-gutter-xs border border-charcoal text-charcoal font-label text-[11px] uppercase rounded-xs hover:bg-charcoal hover:text-off-white transition-colors duration-state-change"
+                >
+                  View Annexure A
+                </button>
+                <a
+                  href={withBase(companyRegistrations.gst.certificateDoc.documentSrc)}
+                  download={companyRegistrations.gst.certificateDoc.downloadName}
+                  className="px-gutter-md py-gutter-xs border border-outline-subtle text-ink-muted font-label text-[11px] uppercase rounded-xs hover:border-charcoal hover:text-charcoal transition-colors duration-state-change"
+                >
+                  Download
+                </a>
+              </div>
+            </article>
+
+            {/* MSME UDYAM REGISTRATION CARD */}
+            <article className="bg-off-white border border-outline-subtle p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div className="flex flex-col sm:flex-row gap-gutter-md items-start">
+                <button
+                  type="button"
+                  onClick={() => setActiveDoc(companyRegistrations.udyam.certificateDoc)}
+                  className="w-full sm:w-36 shrink-0 border border-outline-subtle bg-ivory-container overflow-hidden group text-left"
+                  aria-label="Preview MSME Udyam Registration Certificate"
+                >
+                  <img
+                    src={withBase(companyRegistrations.udyam.certificateDoc.thumbSrc)}
+                    alt="MSME Udyam Registration Certificate preview"
+                    width={520}
+                    height={700}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-44 object-cover object-top transition-transform duration-image-zoom ease-image-zoom group-hover:scale-[1.03]"
+                  />
+                </button>
+                <div className="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                  <span className="font-label text-label-md text-muted-bronze-text uppercase">
+                    MSME Udyam Registration
+                  </span>
+                  <h3 className="font-headline text-headline-md text-charcoal">
+                    {companyRegistrations.udyam.enterpriseName}
+                  </h3>
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-md gap-y-2 pt-gutter-xs border-t border-outline-subtle text-body-sm">
+                    <div>
+                      <dt className="font-label text-[10px] text-ink-muted uppercase">Udyam Number</dt>
+                      <dd className="font-mono text-charcoal font-medium">{companyRegistrations.udyam.udyamNumber}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-label text-[10px] text-ink-muted uppercase">Registration Date</dt>
+                      <dd className="font-body text-charcoal">{companyRegistrations.udyam.registrationDate}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-label text-[10px] text-ink-muted uppercase">Major Activity</dt>
+                      <dd className="font-body text-charcoal">{companyRegistrations.udyam.majorActivity}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-label text-[10px] text-ink-muted uppercase">Industry</dt>
+                      <dd className="font-body text-charcoal">{companyRegistrations.udyam.industry}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <div className="pt-gutter-sm border-t border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div className="flex flex-wrap gap-gutter-sm">
+                  <button
+                    type="button"
+                    onClick={() => setActiveDoc(companyRegistrations.udyam.certificateDoc)}
+                    className="px-gutter-md py-gutter-xs bg-deep-olive text-on-deep-olive font-label text-[11px] uppercase rounded-xs hover:bg-charcoal transition-colors duration-state-change"
+                  >
+                    View Udyam Certificate
+                  </button>
+                  <a
+                    href={withBase(companyRegistrations.udyam.certificateDoc.documentSrc)}
+                    download={companyRegistrations.udyam.certificateDoc.downloadName}
+                    className="px-gutter-md py-gutter-xs border border-charcoal text-charcoal font-label text-[11px] uppercase rounded-xs hover:bg-charcoal hover:text-off-white transition-colors duration-state-change"
+                  >
+                    Download
+                  </a>
+                </div>
+                <span className="font-body text-[11px] text-ink-muted">
+                  Personal email redacted for privacy
+                </span>
+              </div>
+            </article>
+          </div>
+
+          {/* TRADEMARK & BRAND IDENTITY SECTION */}
+          <div id="trademark-application" className="bg-off-white border border-outline-subtle p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <div className="lg:col-span-4 overflow-hidden border border-outline-subtle bg-ivory-container">
+              <button
+                type="button"
+                onClick={() => setActiveDoc(trademarkApplicationRecord.document)}
+                className="w-full block group text-left"
+                aria-label="View Trademark Application E-Register Extract"
+              >
+                <img
+                  src={withBase(trademarkApplicationRecord.document.thumbSrc)}
+                  alt={trademarkApplicationRecord.heading}
+                  width={520}
+                  height={700}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-72 object-cover object-top transition-transform duration-image-zoom ease-image-zoom group-hover:scale-[1.03]"
+                />
+              </button>
+            </div>
+            <div className="lg:col-span-8 flex flex-col gap-gutter-sm min-w-0">
+              <span className="font-label text-label-md text-muted-bronze-text uppercase">
+                Trademark &amp; Brand Identity · Application Status Reference
+              </span>
+              <h3 className="font-headline text-headline-md md:text-display-lg-mobile text-charcoal">
+                {trademarkApplicationRecord.heading}
+              </h3>
+              <dl className="grid grid-cols-1 sm:grid-cols-3 gap-x-gutter-md gap-y-3 py-gutter-sm border-y border-outline-subtle text-body-sm">
+                <div>
+                  <dt className="font-label text-[10px] text-ink-muted uppercase">Word / Device Mark</dt>
+                  <dd className="font-body font-medium text-charcoal">{trademarkApplicationRecord.mark}</dd>
+                </div>
+                <div>
+                  <dt className="font-label text-[10px] text-ink-muted uppercase">Application Number</dt>
+                  <dd className="font-mono text-charcoal font-medium">{trademarkApplicationRecord.applicationNumber}</dd>
+                </div>
+                <div>
+                  <dt className="font-label text-[10px] text-ink-muted uppercase">Class</dt>
+                  <dd className="font-body text-charcoal">Class {trademarkApplicationRecord.classNumber}</dd>
+                </div>
+                <div>
+                  <dt className="font-label text-[10px] text-ink-muted uppercase">Application Date</dt>
+                  <dd className="font-body text-charcoal">{trademarkApplicationRecord.applicationDate}</dd>
+                </div>
+                <div>
+                  <dt className="font-label text-[10px] text-ink-muted uppercase">Proprietor</dt>
+                  <dd className="font-body text-charcoal">{trademarkApplicationRecord.proprietor}</dd>
+                </div>
+                <div>
+                  <dt className="font-label text-[10px] text-ink-muted uppercase">E-Register Status</dt>
+                  <dd className="font-body text-charcoal">
+                    {trademarkApplicationRecord.status} ({trademarkApplicationRecord.userDetail})
+                  </dd>
+                </div>
+              </dl>
+              <p className="font-body text-body-sm text-ink-muted">{trademarkApplicationRecord.goodsSummary}</p>
+              <div className="bg-warm-ivory border border-muted-bronze/50 px-gutter-md py-gutter-sm">
+                <p className="font-body text-[12px] text-charcoal text-pretty">
+                  <strong>Status Note:</strong> {trademarkApplicationRecord.eRegisterNotice}
                 </p>
               </div>
-              <span className="font-label text-[11px] text-ink-muted uppercase border-t border-outline-subtle pt-gutter-xs">
-                Certificate Scan Status: Pending Owner Upload
-              </span>
-            </div>
-
-            <div className="bg-off-white border border-outline-subtle p-gutter-lg flex flex-col justify-between gap-gutter-sm">
-              <div>
-                <span className="font-label text-label-md text-muted-bronze-text uppercase">MSME Udyam Registration</span>
-                <p className="font-mono text-title-lg text-charcoal mt-gutter-xs">{siteConfig.msmeUdyamNumber}</p>
-                <p className="font-body text-body-sm text-ink-muted mt-gutter-xs">
-                  Ministry of Micro, Small &amp; Medium Enterprises Udyam number on record.
-                </p>
+              <div className="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+                <button
+                  type="button"
+                  onClick={() => setActiveDoc(trademarkApplicationRecord.document)}
+                  className="px-gutter-lg py-gutter-sm bg-deep-olive text-on-deep-olive font-label text-label-md uppercase rounded-xs hover:bg-charcoal transition-colors duration-state-change"
+                >
+                  View E-Register Extract
+                </button>
+                <a
+                  href={withBase(trademarkApplicationRecord.document.documentSrc)}
+                  download={trademarkApplicationRecord.document.downloadName}
+                  className="px-gutter-lg py-gutter-sm border border-charcoal text-charcoal font-label text-label-md uppercase rounded-xs hover:bg-charcoal hover:text-off-white transition-colors duration-state-change"
+                >
+                  Download Reference
+                </a>
               </div>
-              <span className="font-label text-[11px] text-ink-muted uppercase border-t border-outline-subtle pt-gutter-xs">
-                Certificate Scan Status: Pending Owner Upload
-              </span>
             </div>
           </div>
 
@@ -282,6 +473,50 @@ export function CertificationsPage() {
               ))}
             </div>
           </div>
+
+          {/* PROJECT-SPECIFIC PERFORMANCE ASSESSMENT (AIIMS JODHPUR FORM-G) */}
+          {completedProjectCertifications[0]?.formGAssessment && (
+            <div className="bg-off-white border border-outline-subtle p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-outline-subtle pb-gutter-md">
+                <div>
+                  <span className="font-label text-label-md text-muted-bronze-text uppercase">
+                    Documented Execution Assessment · AIIMS Jodhpur Type-V Quarters
+                  </span>
+                  <h3 className="font-headline text-headline-md text-charcoal mt-1">
+                    Work Experience Certificate (Form G) Ratings
+                  </h3>
+                  <p className="font-body text-body-sm text-ink-muted mt-1">
+                    Issued strictly for C/o Type V Quarters, AIIMS Jodhpur by {completedProjectCertifications[0].formGAssessment.issuingAuthority}. Presented as a project-specific contractor assessment, not an independent third-party award.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-gutter-sm shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setActiveDoc(completedProjectCertifications[0].supportingDocuments[1])}
+                    className="px-gutter-md py-gutter-xs bg-deep-olive text-on-deep-olive font-label text-[11px] uppercase rounded-xs hover:bg-charcoal transition-colors duration-state-change"
+                  >
+                    View Form-G Certificate
+                  </button>
+                  <a
+                    href={withBase(completedProjectCertifications[0].supportingDocuments[1].documentSrc)}
+                    download={completedProjectCertifications[0].supportingDocuments[1].downloadName}
+                    className="px-gutter-md py-gutter-xs border border-charcoal text-charcoal font-label text-[11px] uppercase rounded-xs hover:bg-charcoal hover:text-off-white transition-colors duration-state-change"
+                  >
+                    Download Form-G
+                  </a>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+                {completedProjectCertifications[0].formGAssessment.ratings.map((item) => (
+                  <div key={item.metric} className="bg-warm-ivory border border-outline-subtle p-gutter-md flex flex-col gap-1">
+                    <span className="font-label text-[11px] text-ink-muted uppercase">{item.metric}</span>
+                    <span className="font-headline text-title-lg text-charcoal">{item.grade}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="pt-gutter-md border-t border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-md">
             <span className="font-body text-body-sm text-ink-muted">

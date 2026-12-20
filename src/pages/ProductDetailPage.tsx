@@ -69,7 +69,7 @@ export function ProductDetailPage() {
         title={`${product.title} — ${siteConfig.brandName} (${siteConfig.companyName})`}
         description={`${product.summary} Crafted by ${siteConfig.companyName}, Mundka, New Delhi with authorized channel partner brands (${product.authorizedBrandsUsed.join(', ')}).`}
         canonicalPath={`/products/${product.slug}`}
-        ogImage={product.referenceImage || '/images/hero-kitchen.webp'}
+        ogImage={product.referenceImage ? product.referenceImage.replace(/\.(png|jpg)$/, '.webp') : '/images/gbp/kitchen-granite-hero.webp'}
         structuredData={structuredData}
       />
 
@@ -134,16 +134,39 @@ export function ProductDetailPage() {
             </div>
 
             {product.referenceImage && (
-              <div className="overflow-hidden border border-outline-subtle bg-taupe-container">
+              <div className="overflow-hidden border border-outline-subtle bg-ivory-container group">
                 <ResponsiveImage
                   src={product.referenceImage}
                   alt={product.referenceImageAlt || product.title}
-                  width={1200}
-                  height={896}
+                  width={product.referenceImageWidth || 1200}
+                  height={product.referenceImageHeight || 896}
                   sizes="(max-width: 1024px) 100vw, 45vw"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-64 sm:h-80 object-cover"
+                  className={`w-full transition-transform duration-image-zoom ease-image-zoom group-hover:scale-[1.02] ${
+                    product.referenceImageFit === 'contain'
+                      ? 'h-72 sm:h-96 object-contain p-gutter-sm'
+                      : 'h-64 sm:h-80 object-cover object-center'
+                  }`}
+                />
+              </div>
+            )}
+
+            {product.secondaryImage && (
+              <div className="overflow-hidden border border-outline-subtle bg-ivory-container group">
+                <ResponsiveImage
+                  src={product.secondaryImage}
+                  alt={product.secondaryImageAlt || `${product.title} additional view`}
+                  width={product.secondaryImageWidth || 1200}
+                  height={product.secondaryImageHeight || 896}
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  loading="lazy"
+                  decoding="async"
+                  className={`w-full transition-transform duration-image-zoom ease-image-zoom group-hover:scale-[1.02] ${
+                    product.referenceImageFit === 'contain'
+                      ? 'h-72 sm:h-96 object-contain p-gutter-sm'
+                      : 'h-64 sm:h-80 object-cover object-center'
+                  }`}
                 />
               </div>
             )}

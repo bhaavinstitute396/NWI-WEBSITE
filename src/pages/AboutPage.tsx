@@ -31,7 +31,7 @@ export function AboutPage() {
     <>
       <SeoHead
         title={`About Us — ${siteConfig.companyName} (${siteConfig.brandName})`}
-        description={`${siteConfig.companyName} operates under registered trademark ${siteConfig.brandName}, founded in ${siteConfig.establishedYear} with ${siteConfig.experienceStatement}. Custom modular kitchens, wardrobes, doors, door frames, vanity units & office furniture in Mundka, New Delhi.`}
+        description={`${siteConfig.companyName} (${siteConfig.brandName}), founded in ${siteConfig.establishedYear} with ${siteConfig.experienceStatement}. Custom modular kitchens, wardrobes, doors, door frames, vanity units & office furniture in Mundka, New Delhi.`}
         canonicalPath="/about"
         ogImage="/images/brand-intro.webp"
         structuredData={structuredData}
@@ -60,7 +60,7 @@ export function AboutPage() {
             {siteConfig.companyName} — Operating as {siteConfig.brandName}
           </h1>
           <p className="af-hero-stagger-3 font-body text-body-md md:text-body-lg text-warm-ivory max-w-2xl text-pretty">
-            Founded in {siteConfig.establishedYear} and built upon {siteConfig.experienceStatement}, {siteConfig.companyName} manufactures bespoke modular woodwork under its registered consumer trademark {siteConfig.brandName}.
+            Founded in {siteConfig.establishedYear} and built upon {siteConfig.experienceStatement}, {siteConfig.companyName} manufactures bespoke modular woodwork under its consumer-facing brand {siteConfig.brandName}.
           </p>
         </div>
       </section>
@@ -89,17 +89,17 @@ export function AboutPage() {
               Twenty Years of Timber &amp; Plywood Discipline.
             </h2>
             <p className="font-body text-body-md md:text-body-lg text-ink-muted text-pretty">
-              {siteConfig.companyName} operates under the registered trademark <strong>{siteConfig.brandName}</strong>. Formally established in {siteConfig.establishedYear}, the company brings {siteConfig.experienceStatement} into precision modular manufacturing for residential and commercial spaces—covering Modular Kitchens, Wardrobes, Vanity Units, Premium Office Furniture, Wooden/Flush/Panel/Wire Mesh Doors, Door Frames, and Wire Mesh Shutters.
+              {siteConfig.companyName} operates under the consumer-facing brand <strong>{siteConfig.brandName}</strong> (Trademark Application Filed – NWI Device, Application No. 6901529). Formally established in {siteConfig.establishedYear}, the company brings {siteConfig.experienceStatement} into precision modular manufacturing for residential and commercial spaces—covering Modular Kitchens, Wardrobes, Vanity Units, Premium Office Furniture, Wooden/Flush/Panel/Wire Mesh Doors, Door Frames, and Wire Mesh Shutters.
             </p>
 
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md border-t border-b border-outline-subtle py-gutter-lg">
               <div>
-                <dt className="font-label text-label-md text-ink-muted uppercase">Legal Entity</dt>
-                <dd className="font-title text-title-md text-charcoal mt-1">{siteConfig.companyName}</dd>
+                <dt className="font-label text-label-md text-ink-muted uppercase">Legal Entity &amp; Proprietor</dt>
+                <dd className="font-title text-title-md text-charcoal mt-1">{siteConfig.companyName} (Mohit Maheshwari)</dd>
               </div>
               <div>
-                <dt className="font-label text-label-md text-ink-muted uppercase">Registered Trademark</dt>
-                <dd className="font-title text-title-md text-charcoal mt-1">{siteConfig.brandName} (Est. {siteConfig.establishedYear})</dd>
+                <dt className="font-label text-label-md text-ink-muted uppercase">Brand &amp; Trademark Status</dt>
+                <dd className="font-title text-title-md text-charcoal mt-1">{siteConfig.brandName} · App. 6901529 Filed</dd>
               </div>
               <div>
                 <dt className="font-label text-label-md text-ink-muted uppercase">GST Number</dt>

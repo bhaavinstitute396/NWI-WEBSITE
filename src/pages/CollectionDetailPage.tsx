@@ -40,7 +40,7 @@ export function CollectionDetailPage() {
         title={`${collection.title} — Kitchen Collections — ${siteConfig.brandName}`}
         description={`${collection.catalogDescription} Engineered by ${siteConfig.companyName} (${siteConfig.brandName}) in custom dimensions.`}
         canonicalPath={`/collections/${collection.slug}`}
-        ogImage={collection.image.replace('.png', '.webp')}
+        ogImage={collection.image.replace(/\.(png|jpg)$/, '.webp')}
         structuredData={structuredData}
       />
 
@@ -54,7 +54,7 @@ export function CollectionDetailPage() {
           sizes="100vw"
           loading="eager"
           decoding="async"
-          className="af-hero-image absolute inset-0 w-full h-full object-cover"
+          className={`af-hero-image absolute inset-0 w-full h-full object-cover ${collection.imageObjectPosition || 'object-center'}`}
         />
         <div className="absolute inset-0 bg-charcoal/70" aria-hidden="true" />
         <div className="relative z-10 max-w-[1360px] mx-auto px-page-margin-mobile xl:px-gutter-xl flex flex-col gap-gutter-md">
@@ -250,7 +250,7 @@ export function CollectionDetailPage() {
                       sizes="(max-width: 1024px) 50vw, 25vw"
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-48 object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105"
+                      className={`w-full h-48 object-cover ${item.imageObjectPosition || 'object-center'} transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105`}
                     />
                   </div>
                   <div className="p-gutter-md flex flex-col gap-gutter-xs min-w-0">

@@ -91,16 +91,16 @@ function renderRouteToHtml(route) {
   if (normalizedBasePath !== '/') {
     output = output
       .replace('href="/images/company-logo.png"', `href="${withDistBase('/images/company-logo.png')}"`)
-      .replace('href="/images/hero-kitchen.webp"', `href="${withDistBase('/images/hero-kitchen.webp')}"`)
+      .replace('href="/images/gbp/kitchen-granite-hero.webp"', `href="${withDistBase('/images/gbp/kitchen-granite-hero.webp')}"`)
       .replace(
-        'imagesrcset="/images/hero-kitchen-768w.webp 768w, /images/hero-kitchen.webp 1376w"',
-        `imagesrcset="${withDistBase('/images/hero-kitchen-768w.webp')} 768w, ${withDistBase('/images/hero-kitchen.webp')} 1376w"`
+        'imagesrcset="/images/gbp/kitchen-granite-hero-768w.webp 768w, /images/gbp/kitchen-granite-hero.webp 1280w"',
+        `imagesrcset="${withDistBase('/images/gbp/kitchen-granite-hero-768w.webp')} 768w, ${withDistBase('/images/gbp/kitchen-granite-hero.webp')} 1280w"`
       );
   }
 
   if (seo) {
     const canonicalUrl = `${fullBaseUrl}${seo.canonicalPath}`;
-    const rawOgImg = seo.ogImage || '/images/hero-kitchen.webp';
+    const rawOgImg = seo.ogImage || '/images/gbp/kitchen-granite-hero.webp';
     const ogImage = rawOgImg.startsWith('http') ? rawOgImg : `${fullBaseUrl}${rawOgImg}`;
 
     output = output.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(seo.title)}</title>`);

@@ -47,21 +47,21 @@ export function ProductsPage() {
         title={`Products & Services — Kitchens, Wardrobes, Doors & More | ${siteConfig.brandName}`}
         description={`Explore all 8 bespoke woodwork categories crafted by ${siteConfig.companyName} (${siteConfig.brandName}): Modular Kitchens, Wardrobes, Designer Flush Doors, Door Frames, Wire Mesh Shutters, Vanity Units & Office Furniture.`}
         canonicalPath="/products"
-        ogImage="/images/hero-kitchen.webp"
+        ogImage="/images/gbp/kitchen-granite-hero.webp"
         structuredData={structuredData}
       />
 
       {/* HERO */}
       <section className="relative pt-32 md:pt-36 pb-section-sm md:pb-section-lg bg-charcoal overflow-hidden">
         <ResponsiveImage
-          src="/images/hero-kitchen.png"
-          alt="NWI HOMES™ modular woodwork and bespoke cabinetry"
-          width={1376}
-          height={768}
+          src="/images/gbp/kitchen-granite-hero.jpg"
+          alt="NWI HOMES™ modular woodwork and bespoke cabinetry site installation"
+          width={1280}
+          height={960}
           sizes="100vw"
           loading="eager"
           decoding="async"
-          className="af-hero-image absolute inset-0 w-full h-full object-cover"
+          className="af-hero-image absolute inset-0 w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-charcoal/75" aria-hidden="true" />
         <div className="relative z-10 max-w-[1360px] mx-auto px-page-margin-mobile xl:px-gutter-xl flex flex-col gap-gutter-md">
@@ -118,12 +118,29 @@ export function ProductsPage() {
                 <div>
                   <Link
                     to={`/products/${product.slug}`}
-                    className="block bg-ivory-container border-b border-outline-subtle p-gutter-lg h-64 sm:h-72 flex items-center justify-center relative overflow-hidden"
+                    className={`block bg-ivory-container border-b border-outline-subtle h-64 sm:h-72 flex items-center justify-center relative overflow-hidden ${
+                      product.referenceImage && product.referenceImageFit === 'cover' ? '' : 'p-gutter-md'
+                    }`}
                   >
-                    <ProductElevationSvg
-                      slug={product.slug}
-                      className="w-full h-full max-h-56 transition-transform duration-image-zoom ease-image-zoom group-hover:scale-[1.03]"
-                    />
+                    {product.referenceImage && product.slug !== 'vanity-units' ? (
+                      <ResponsiveImage
+                        src={product.referenceImage}
+                        alt={product.referenceImageAlt || product.title}
+                        width={product.referenceImageWidth || 1200}
+                        height={product.referenceImageHeight || 896}
+                        sizes="(max-width: 768px) 100vw, 45vw"
+                        loading="lazy"
+                        decoding="async"
+                        className={`w-full h-full transition-transform duration-image-zoom ease-image-zoom group-hover:scale-[1.03] ${
+                          product.referenceImageFit === 'cover' ? 'object-cover object-center' : 'object-contain'
+                        }`}
+                      />
+                    ) : (
+                      <ProductElevationSvg
+                        slug={product.slug}
+                        className="w-full h-full max-h-56 transition-transform duration-image-zoom ease-image-zoom group-hover:scale-[1.03]"
+                      />
+                    )}
                   </Link>
                   <div className="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-sm">
                     <div className="flex items-center justify-between gap-gutter-sm">

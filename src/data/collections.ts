@@ -18,6 +18,7 @@ export interface KitchenCollection {
   ctaLabel: string;
   image: string;
   imageAlt: string;
+  imageObjectPosition?: string;
   width: number;
   height: number;
   homepageGridSpan: 'col-span-7' | 'col-span-5' | 'col-span-4';
@@ -68,10 +69,10 @@ export const kitchenCollections: KitchenCollection[] = [
     ergonomicHighlight: 'Dual-sided circulation with 1,100mm minimum clearance around the island perimeter.',
     compatibleFinishes: ['Mitered Natural Stone', 'Deep Olive PU Lacquer', 'Smoked Oak Veneer'],
     ctaLabel: 'Request Custom Island',
-    image: '/images/collection-island.png',
-    imageAlt: 'Island Modular Kitchen with monolithic stone island and warm lighting',
-    width: 1200,
-    height: 896,
+    image: '/images/gbp/kitchen-island-drawers.jpg',
+    imageAlt: 'NWI HOMES™ Island Modular Kitchen installation with waterfall granite counter and matte drawers',
+    width: 1280,
+    height: 960,
     homepageGridSpan: 'col-span-5',
     homepageImageHeight: 'h-[420px]',
   },
@@ -93,10 +94,11 @@ export const kitchenCollections: KitchenCollection[] = [
     ergonomicHighlight: 'Tightly calibrated work triangle keeping sink, hob, and refrigeration within three steps.',
     compatibleFinishes: ['Warm Taupe Matte PU', 'High-Pressure Laminates', 'Brushed Bronze Hardware'],
     ctaLabel: 'Request Custom U-Shape',
-    image: '/images/collection-u-shaped.png',
-    imageAlt: 'U-Shaped Modular Kitchen with three continuous walls of cabinetry',
+    image: '/images/gbp/kitchen-blush-wide.jpg',
+    imageAlt: 'NWI HOMES™ U-Shaped Modular Kitchen site installation with tinted glass upper cabinets',
+    imageObjectPosition: 'object-[center_62%]',
     width: 1200,
-    height: 896,
+    height: 1600,
     homepageGridSpan: 'col-span-4',
     homepageImageHeight: 'h-[320px]',
   },

@@ -10,6 +10,9 @@ export interface ProjectItem {
   featuredOnHomepage: boolean;
   heroImage: string;
   heroAlt: string;
+  heroImageWidth?: number;
+  heroImageHeight?: number;
+  heroObjectPosition?: string;
   galleryImages: Array<{
     src: string;
     alt: string;
@@ -55,29 +58,31 @@ export const projects: ProjectItem[] = [
     detailCategoryLabel: 'Selected Project Case Study · Modern Kitchens',
     categories: ['modern', 'island'],
     featuredOnHomepage: true,
-    heroImage: '/images/project-modern-island.png',
-    heroAlt: 'Modern Residence Kitchen Project with sculptural island and walnut cabinetry',
+    heroImage: '/images/gbp/kitchen-granite-hero.jpg',
+    heroAlt: 'NWI HOMES™ site installation featuring matte grey handleless drawers, off-white uppers, and granite waterfall island',
+    heroImageWidth: 1280,
+    heroImageHeight: 960,
     galleryImages: [
       {
-        src: '/images/project-modern-island.png',
-        alt: 'Modern residence kitchen overview showing island and wall elevation',
-        caption: 'Primary architectural perspective',
-        width: 1200,
-        height: 896,
+        src: '/images/gbp/kitchen-granite-hero.jpg',
+        alt: 'Full elevation of NWI HOMES™ site kitchen with tall appliance tower, granite backsplash, and island',
+        caption: 'Completed site installation — full cabinetry elevation',
+        width: 1280,
+        height: 960,
       },
       {
-        src: '/images/interior-walnut-organizers.png',
-        alt: 'Detail of custom walnut internal drawer organizers',
-        caption: 'Custom walnut drawer architecture',
-        width: 1200,
-        height: 896,
+        src: '/images/gbp/kitchen-island-drawers.jpg',
+        alt: 'Granite waterfall island drawer elevation with 6 matte-grey handleless drawers and warm LED toe-kick',
+        caption: 'Granite waterfall island with concealed drawers & warm LED toe-kick',
+        width: 1280,
+        height: 960,
       },
       {
-        src: '/images/material-wood-bronze.png',
-        alt: 'Detail of matte surface finish and brushed bronze hardware',
-        caption: 'Natural veneer & brushed bronze junction',
-        width: 1024,
-        height: 1024,
+        src: '/images/gbp/kitchen-site-counter.jpg',
+        alt: 'L-corner granite countertop, backsplash, and handleless matte lower cabinetry',
+        caption: 'L-corner counter & window elevation detail',
+        width: 960,
+        height: 1280,
       },
     ],
     beforeAfter: {
@@ -93,9 +98,9 @@ export const projects: ProjectItem[] = [
       '[Execution notes placeholder: Integrated pocket doors conceal small appliances while preserving uninterrupted sightlines toward the dining terrace.]',
     specs: {
       layout: 'Island + Wall Run',
-      finish: 'Matte Charcoal & Walnut Veneer',
-      countertop: 'Honed Natural Stone',
-      hardware: 'Soft-Close Concealed Runners',
+      finish: 'Matte Off-White & Charcoal Handleless',
+      countertop: 'Speckled Natural Granite Waterfall',
+      hardware: 'Soft-Close Concealed Runners & Warm LED Toe-Kick',
       scope: 'Design, Manufacturing & Installation',
       timelinePlaceholder: '[Timeline Placeholder]',
     },
@@ -109,29 +114,25 @@ export const projects: ProjectItem[] = [
     detailCategoryLabel: 'Selected Project Case Study · Luxury Kitchens',
     categories: ['luxury', 'island'],
     featuredOnHomepage: true,
-    heroImage: '/images/project-luxury-villa.png',
-    heroAlt: 'Luxury Villa Kitchen Project with deep olive cabinetry and veined marble',
+    heroImage: '/images/gbp/kitchen-blush-wide.jpg',
+    heroAlt: 'NWI HOMES™ matte U-shaped modular kitchen installation with black-framed tinted glass upper cabinets',
+    heroImageWidth: 1200,
+    heroImageHeight: 1600,
+    heroObjectPosition: 'object-[center_62%]',
     galleryImages: [
       {
-        src: '/images/project-luxury-villa.png',
-        alt: 'Luxury villa kitchen main island and natural daylight view',
-        caption: 'Garden-facing culinary pavilion',
+        src: '/images/gbp/kitchen-blush-wide.jpg',
+        alt: 'Wide U-shaped NWI HOMES™ modular kitchen with tinted glass uppers, chimney hood, and black sink',
+        caption: 'U-shaped culinary layout with black-framed glass uppers',
         width: 1200,
-        height: 896,
+        height: 1600,
       },
       {
-        src: '/images/material-stone-slab.png',
-        alt: 'Macro view of veined stone surface and patinated joinery',
-        caption: 'Stone veining & tactile edge profile',
-        width: 1024,
-        height: 1024,
-      },
-      {
-        src: '/images/interior-walnut-organizers.png',
-        alt: 'Tailored internal cutlery and utensil drawer dividers',
-        caption: 'Full-extension modular drawer inserts',
+        src: '/images/gbp/kitchen-blush-rack.jpg',
+        alt: 'Custom open bottle-cubby display tower and illuminated black-framed glass tall cabinet',
+        caption: 'Integrated open bottle-cubby tower & tall glass showcase',
         width: 1200,
-        height: 896,
+        height: 1600,
       },
     ],
     beforeAfter: {
@@ -146,10 +147,10 @@ export const projects: ProjectItem[] = [
     designNotes:
       '[Execution notes placeholder: Custom multi-coat deep olive PU lacquer paired with bookmatched stone and integrated linear task lighting.]',
     specs: {
-      layout: 'Expansive Island Kitchen',
-      finish: 'Deep Olive Matte PU Lacquer',
-      countertop: 'Veined Architectural Marble',
-      hardware: 'Integrated Aluminium Profiles & Soft-Close Hinges',
+      layout: 'U-Shaped Modular Kitchen',
+      finish: 'Matte Blush-Taupe & Black-Framed Tinted Glass',
+      countertop: 'Veined White Quartz / Marble Look',
+      hardware: 'Integrated Profiles, Bottle-Cubby Tower & Tall Glass Vitrine',
       scope: 'Design, Manufacturing & Installation',
       timelinePlaceholder: '[Timeline Placeholder]',
     },

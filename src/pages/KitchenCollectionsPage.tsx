@@ -44,21 +44,21 @@ export function KitchenCollectionsPage() {
         title={`Modular Kitchen Collections — ${siteConfig.brandName} (${siteConfig.companyName})`}
         description={`Five architectural modular kitchen configurations—L-Shaped, Island, U-Shaped, Parallel, and Straight—engineered by ${siteConfig.companyName} (${siteConfig.brandName}), New Delhi.`}
         canonicalPath="/collections"
-        ogImage="/images/hero-kitchen.webp"
+        ogImage="/images/gbp/kitchen-granite-hero.webp"
         structuredData={structuredData}
       />
 
       {/* EDITORIAL CATALOG HERO */}
       <section className="relative pt-32 md:pt-36 pb-section-sm md:pb-section-lg bg-charcoal overflow-hidden">
         <ResponsiveImage
-          src="/images/hero-kitchen.png"
-          alt="Bespoke modular kitchen collections"
-          width={1376}
-          height={768}
+          src="/images/gbp/kitchen-granite-hero.jpg"
+          alt="NWI HOMES™ bespoke modular kitchen installations"
+          width={1280}
+          height={960}
           sizes="100vw"
           loading="eager"
           decoding="async"
-          className="af-hero-image absolute inset-0 w-full h-full object-cover"
+          className="af-hero-image absolute inset-0 w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-charcoal/70" aria-hidden="true" />
         <div className="relative z-10 max-w-[1360px] mx-auto px-page-margin-mobile xl:px-gutter-xl flex flex-col gap-gutter-md">
@@ -149,7 +149,7 @@ export function KitchenCollectionsPage() {
                       sizes="(max-width: 1024px) 100vw, 58vw"
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-64 sm:h-[380px] lg:h-[500px] object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105"
+                      className={`w-full h-64 sm:h-[380px] lg:h-[500px] object-cover ${collection.imageObjectPosition || 'object-center'} transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105`}
                     />
                   </Link>
                 </Reveal>

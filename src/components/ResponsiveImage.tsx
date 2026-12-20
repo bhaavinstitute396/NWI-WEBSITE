@@ -31,11 +31,11 @@ export function ResponsiveImage({
   decoding = 'async',
   ...rest
 }: ResponsiveImageProps) {
-  const isLocalPng = src.startsWith('/images/') && src.endsWith('.png');
+  const isLocalRaster = src.startsWith('/images/') && (src.endsWith('.png') || src.endsWith('.jpg'));
   const isLogo = src === '/images/company-logo.png';
-  const basePath = isLocalPng ? src.slice(0, -4) : null;
+  const basePath = isLocalRaster ? src.slice(0, -4) : null;
   const shouldInclude768 =
-    typeof hasResponsive768 === 'boolean' ? hasResponsive768 : Boolean(isLocalPng && !isLogo && width > 900);
+    typeof hasResponsive768 === 'boolean' ? hasResponsive768 : Boolean(isLocalRaster && !isLogo && width > 900);
 
   const resolvedFallback = withBase(src);
 

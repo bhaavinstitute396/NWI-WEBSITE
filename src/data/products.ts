@@ -29,6 +29,13 @@ export interface ProductOffering {
   hasDedicatedLayoutsRoute?: boolean;
   referenceImage?: string;
   referenceImageAlt?: string;
+  referenceImageWidth?: number;
+  referenceImageHeight?: number;
+  referenceImageFit?: 'cover' | 'contain';
+  secondaryImage?: string;
+  secondaryImageAlt?: string;
+  secondaryImageWidth?: number;
+  secondaryImageHeight?: number;
   photographyNotice: string;
   applications: string[];
   specifications: ProductSpecItem[];
@@ -58,9 +65,16 @@ export const productOfferings: ProductOffering[] = [
       'Explore all five architectural kitchen configurations in detail inside our interactive Kitchen Collections Catalog, or commission a custom hybrid layout.',
     formOptionLabel: 'Modular Kitchen — Island',
     hasDedicatedLayoutsRoute: true,
-    referenceImage: '/images/hero-kitchen.png',
-    referenceImageAlt: 'Bespoke NWI HOMES™ modular kitchen architectural perspective',
-    photographyNotice: 'Studio architectural kitchen render on file; project-specific photography is updated per site handover.',
+    referenceImage: '/images/gbp/kitchen-granite-hero.jpg',
+    referenceImageAlt: 'NWI HOMES™ bespoke modular kitchen site installation with granite countertop and handleless drawers',
+    referenceImageWidth: 1280,
+    referenceImageHeight: 960,
+    referenceImageFit: 'cover',
+    secondaryImage: '/images/gbp/kitchen-island-drawers.jpg',
+    secondaryImageAlt: 'NWI HOMES™ waterfall granite kitchen island with matte grey handleless drawers and warm LED toe-kick',
+    secondaryImageWidth: 1280,
+    secondaryImageHeight: 960,
+    photographyNotice: 'Genuine NWI HOMES™ site installation photographs sourced from our verified Google Business Profile.',
     applications: ['Apartments & Penthouses', 'Independent Residences & Villas', 'Open-Plan Kitchen & Dining Suites'],
     specifications: [
       { label: 'Layouts Supported', value: 'L-Shaped, Island, U-Shaped, Parallel, Straight' },
@@ -85,9 +99,16 @@ export const productOfferings: ProductOffering[] = [
     craftNote:
       'Every internal bay is proportioned to your garment mix—separating formal wear, folded shelving, safe-locker compartments, and pull-out trouser organizers.',
     formOptionLabel: 'Wardrobes',
-    referenceImage: '/images/interior-walnut-organizers.png',
-    referenceImageAlt: 'Precision internal drawer and storage joinery detail',
-    photographyNotice: 'Architectural elevation & joinery detail shown; dedicated completed wardrobe photography to be added prior to launch.',
+    referenceImage: '/images/gbp/wardrobe-fluted-beige.jpg',
+    referenceImageAlt: 'NWI HOMES™ full-height CNC-fluted and diamond-quilted beige 4-door wardrobe installation',
+    referenceImageWidth: 1200,
+    referenceImageHeight: 1600,
+    referenceImageFit: 'contain',
+    secondaryImage: '/images/gbp/wardrobe-matte-taupe.jpg',
+    secondaryImageAlt: 'NWI HOMES™ floor-to-ceiling 6-door matte taupe modular wardrobe with slim vertical profile handles',
+    secondaryImageWidth: 736,
+    secondaryImageHeight: 993,
+    photographyNotice: 'Genuine NWI HOMES™ wardrobe installation photographs sourced from our verified Google Business Profile.',
     applications: ['Master Suite Hinged Wardrobes', 'Space-Saving Sliding Wardrobes', 'Walk-In Dressing Rooms', 'Full-Height Loft Closets'],
     specifications: [
       { label: 'Opening Mechanisms', value: 'Hinged Swing Doors, Heavy-Duty Sliding Systems, Open Walk-In Dressing Racks' },
@@ -112,9 +133,12 @@ export const productOfferings: ProductOffering[] = [
     craftNote:
       'Core selection, stile framing, and bonding grades are specified according to exposure—separating humid bathroom zones from interior bedrooms and main foyers.',
     formOptionLabel: 'Designer Flush Doors',
-    referenceImage: '/images/material-wood-bronze.png',
-    referenceImageAlt: 'Natural wood veneer and metallic inlay finish swatch',
-    photographyNotice: 'Architectural door elevation & veneer swatch shown; dedicated door showroom photography to be added prior to launch.',
+    referenceImage: '/images/gbp/door-double-walnut.jpg',
+    referenceImageAlt: 'NWI HOMES™ double-leaf walnut miter-grooved designer flush door and matching frame with brass handle',
+    referenceImageWidth: 736,
+    referenceImageHeight: 1175,
+    referenceImageFit: 'contain',
+    photographyNotice: 'Genuine NWI HOMES™ designer flush door photograph sourced from our verified Google Business Profile.',
     applications: ['Apartment & Residence Main Entrances', 'Bedroom & Study Entrances', 'Boutique Office Cabins'],
     specifications: [
       { label: 'Core Construction', value: 'Seasoned Timber Blockboard / Tubular / Solid Flush Door Core' },
@@ -139,7 +163,12 @@ export const productOfferings: ProductOffering[] = [
     craftNote:
       'Machined mortise-and-tenon profiles and seasoned timber rails minimize seasonal movement across North Indian summer and monsoon cycles.',
     formOptionLabel: 'Wooden / Flush / Panel / Wire Mesh Doors',
-    photographyNotice: 'Architectural elevation diagram shown; completed site door assembly photography to be added prior to launch.',
+    referenceImage: '/images/gbp/door-pivot-walnut.jpg',
+    referenceImageAlt: 'NWI HOMES™ full-height vertical-grooved solid wooden entrance door and timber frame',
+    referenceImageWidth: 736,
+    referenceImageHeight: 1372,
+    referenceImageFit: 'contain',
+    photographyNotice: 'Genuine NWI HOMES™ wooden entrance door photograph from our verified Google Business Profile (dedicated wire mesh door photography to be added separately).',
     applications: ['Multi-Shutter Main Entrance Assemblies', 'Traditional & Contemporary Raised-Panel Interiors', 'Balcony & Utility Ventilation Doors'],
     specifications: [
       { label: 'Configurations', value: 'Single-Leaf, Double-Leaf, Main + Secondary Wire Mesh Paired Systems' },
@@ -163,7 +192,12 @@ export const productOfferings: ProductOffering[] = [
     craftNote:
       'Available in single-rebate profiles for standard interior rooms and double-rebate profiles accommodating a main door plus a wire mesh shutter.',
     formOptionLabel: 'Door Frames',
-    photographyNotice: 'Precision cross-section & rebate profile elevation shown; workshop timber photography to be added prior to launch.',
+    referenceImage: '/images/gbp/door-double-teak.jpg',
+    referenceImageAlt: 'NWI HOMES™ seasoned wooden moulded door frame (chaukhat) paired with grooved double-leaf teak doors',
+    referenceImageWidth: 581,
+    referenceImageHeight: 960,
+    referenceImageFit: 'contain',
+    photographyNotice: 'Genuine NWI HOMES™ wooden door frame and door assembly photograph sourced from our verified Google Business Profile.',
     applications: ['Residential Interior & Entrance Openings', 'Double-Rebate Main + Mesh Door Openings', 'Multi-Floor Apartment & Commercial Fit-Outs'],
     specifications: [
       { label: 'Frame Styles', value: 'Single-Rebate Standard, Double-Rebate (Main + Mesh), Architrave-Ready Frames' },
@@ -237,7 +271,16 @@ export const productOfferings: ProductOffering[] = [
     craftNote:
       'Built to floor-plan specifications in coordinated veneer, high-pressure laminate, and powder-coated steel subframes.',
     formOptionLabel: 'Office Furniture',
-    photographyNotice: 'Architectural executive & workstation elevation shown; completed office interior photography to be added prior to launch.',
+    referenceImage: '/images/gbp/office-workstation-series.jpg',
+    referenceImageAlt: 'NWI HOMES™ modular office workstation series featuring installed cubicle and corner desk systems',
+    referenceImageWidth: 1600,
+    referenceImageHeight: 900,
+    referenceImageFit: 'contain',
+    secondaryImage: '/images/gbp/office-conference-series.jpg',
+    secondaryImageAlt: 'NWI HOMES™ boardroom and conference table series',
+    secondaryImageWidth: 1600,
+    secondaryImageHeight: 900,
+    photographyNotice: 'Official NWI HOMES™ office furniture catalog visuals sourced from our verified Google Business Profile.',
     applications: ['Executive Cabins & MD Desks', 'Modular Open-Office Workstations', 'Conference & Boardroom Tables', 'File Credenzas & Storage Walls'],
     specifications: [
       { label: 'Product Scope', value: 'Executive Desks, Linear & Cluster Workstations, Meeting Tables, Storage Credenzas' },

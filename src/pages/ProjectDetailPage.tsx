@@ -72,7 +72,7 @@ export function ProjectDetailPage() {
         title={`${project.title} — Project Case Study — ${siteConfig.brandName}`}
         description={`${project.narrative} Built by ${siteConfig.brandName} (${project.specs.layout}, ${project.specs.finish}).`}
         canonicalPath={`/projects/${project.slug}`}
-        ogImage={project.heroImage.replace('.png', '.webp')}
+        ogImage={project.heroImage.replace(/\.(png|jpg)$/, '.webp')}
         ogType="article"
         structuredData={structuredData}
       />
@@ -109,7 +109,7 @@ export function ProjectDetailPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-gutter-2xl items-start">
             {/* Left: Interactive Gallery Navigation */}
             <div className="lg:col-span-7 flex flex-col gap-gutter-md md:gap-gutter-lg">
-              <div className="relative bg-taupe-container overflow-hidden">
+              <div className="relative bg-ivory-container overflow-hidden">
                 <ResponsiveImage
                   key={activePhoto.src}
                   id="detail-hero-img"
@@ -120,7 +120,9 @@ export function ProjectDetailPage() {
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   loading="eager"
                   decoding="async"
-                  className="af-crossfade w-full h-64 sm:h-[400px] lg:h-[460px] object-cover"
+                  className={`af-crossfade w-full h-64 sm:h-[400px] lg:h-[460px] ${
+                    activePhoto.height > activePhoto.width ? 'object-contain' : 'object-cover object-center'
+                  }`}
                 />
                 <div className="bg-charcoal/80 text-off-white px-gutter-md py-gutter-xs font-body text-body-sm flex items-center justify-between gap-gutter-md">
                   <span>{activePhoto.caption}</span>

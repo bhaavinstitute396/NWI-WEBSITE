@@ -50,8 +50,8 @@ export const siteConfig: SiteConfig = {
   companyName: 'NEELKANTH WOOD INDUSTRIES',
   establishedYear: '2020',
   experienceStatement: '20 years of experience in dealing with timber and plywood',
-  gstNumber: '07AMVPM786H1Z3',
-  msmeUdyamNumber: 'DL-06-0069399',
+  gstNumber: '07AMVPM7868H1Z3',
+  msmeUdyamNumber: 'UDYAM-DL-06-0069399',
   logoPath: '/images/company-logo.png',
   logoAlt: 'NWI HOMES™ — Neelkanth Wood Industries',
   footerTagline:

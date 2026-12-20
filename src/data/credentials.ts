@@ -6,7 +6,7 @@ export interface DocumentPreviewItem {
   thumbSrc: string;
   documentSrc: string;
   downloadName: string;
-  aspectClass?: string;
+  docRole?: 'Completion Certificate' | 'Work Experience (Form-G)' | 'Purchase Order' | 'Work Order' | 'Registration' | 'Trademark E-Register';
 }
 
 export interface ScopeStepItem {
@@ -22,6 +22,45 @@ export interface CertificateRecord extends DocumentPreviewItem {
   validUntil: string;
   scope: string;
   published: boolean;
+}
+
+export interface CompletedProjectCertification {
+  id: string;
+  shortName: string;
+  projectTitle: string;
+  issuingContractor: string;
+  workCategory: string;
+  actualCompletionDate: string;
+  completionYear: string;
+  completionCertificateDate: string;
+  certificateYear: string;
+  certifiedWorkValue: string;
+  certifiedWorkValueShort: string;
+  purchaseOrderSummary?: string;
+  overview: string;
+  featuredOnHomepage: boolean;
+  primaryCertificate: DocumentPreviewItem;
+  supportingDocuments: DocumentPreviewItem[];
+  formGAssessment?: {
+    issuingAuthority: string;
+    agreementAmount: string;
+    startDate: string;
+    stipulatedCompletion: string;
+    actualCompletion: string;
+    ratings: Array<{ metric: string; grade: string }>;
+  };
+}
+
+export interface PurchaseOrderReferenceItem {
+  id: string;
+  issuingClient: string;
+  projectName: string;
+  documentType: 'Purchase Order' | 'Work Order';
+  referenceNo: string;
+  orderDate: string;
+  orderValue: string;
+  scopeSummary: string;
+  document: DocumentPreviewItem;
 }
 
 export interface TenderReferenceItem {
@@ -135,12 +174,375 @@ export const companyWhyChooseUsPillars = [
   },
 ];
 
+export const companyRegistrations = {
+  gst: {
+    legalName: 'Mohit Maheshwari',
+    tradeName: 'Neelkanth Wood Industries',
+    constitution: 'Proprietorship',
+    gstin: '07AMVPM7868H1Z3',
+    effectiveFrom: '04/08/2020',
+    issueDate: '10/03/2022',
+    certificateDoc: {
+      id: 'doc-gst-reg-06',
+      title: 'Form GST REG-06 — GST Registration Certificate',
+      subtitle: 'GSTIN: 07AMVPM7868H1Z3 · Proprietorship',
+      description:
+        'Official Government of India Form GST REG-06 registration certificate issued to Mohit Maheshwari (Trade Name: Neelkanth Wood Industries), effective from 04/08/2020.',
+      thumbSrc: '/documents/registrations/gst-registration-certificate-thumb.webp',
+      documentSrc: '/documents/registrations/gst-registration-certificate.jpg',
+      downloadName: 'NWI-GST-Registration-Certificate-07AMVPM7868H1Z3.jpg',
+      docRole: 'Registration',
+    } as DocumentPreviewItem,
+    annexureADoc: {
+      id: 'doc-gst-annex-a',
+      title: 'Form GST REG-06 — Annexure A',
+      subtitle: 'GSTIN: 07AMVPM7868H1Z3',
+      description: 'Official GST registration Annexure A confirming principal place of business in Delhi.',
+      thumbSrc: '/documents/registrations/gst-registration-annexure-a-thumb.webp',
+      documentSrc: '/documents/registrations/gst-registration-annexure-a.jpg',
+      downloadName: 'NWI-GST-Annexure-A.jpg',
+      docRole: 'Registration',
+    } as DocumentPreviewItem,
+  },
+  udyam: {
+    enterpriseName: 'NEELKANTH WOOD INDUSTRIES',
+    udyamNumber: 'UDYAM-DL-06-0069399',
+    registrationDate: '28/12/2022',
+    commencementDate: '04/08/2020',
+    majorActivity: 'Manufacturing',
+    industry: 'Manufacture of wooden furniture (NIC 31001 — Manufacture of furniture made of wood)',
+    classificationHistory: 'Small (FY 2024-25 & 2023-24) · Micro (FY 2022-23)',
+    certificateDoc: {
+      id: 'doc-udyam-reg',
+      title: 'MSME Udyam Registration Certificate',
+      subtitle: 'UDYAM-DL-06-0069399 · Manufacturing',
+      description:
+        'Official Ministry of MSME Udyam Registration Certificate for Neelkanth Wood Industries (proprietor personal email redacted for privacy).',
+      thumbSrc: '/documents/registrations/msme-udyam-certificate-thumb.webp',
+      documentSrc: '/documents/registrations/msme-udyam-certificate.jpg',
+      downloadName: 'NWI-MSME-Udyam-Certificate-UDYAM-DL-06-0069399.jpg',
+      docRole: 'Registration',
+    } as DocumentPreviewItem,
+  },
+};
+
+export const trademarkApplicationRecord = {
+  heading: 'Trademark Application Filed – NWI Device',
+  mark: 'NWI with device',
+  applicationNumber: '6901529',
+  classNumber: '20',
+  applicationDate: '12/03/2025',
+  proprietor: 'Mohit Maheshwari (Single Firm)',
+  status: 'Send To Vienna',
+  userDetail: 'Proposed to be used',
+  eRegisterNotice:
+    'This is an official Trade Marks Registry e-Register application-status extract marked "(NOT FOR LEGAL USE)". Application No. 6901529 is a pending trademark application, not a registered trademark certificate.',
+  goodsSummary:
+    'Class 20: Modular kitchen, cupboards, cabinets, doors, wooden frame, dressing table, furniture, almirah, wooden shelves, desks, and wooden tables as included in Class 20.',
+  document: {
+    id: 'doc-trademark-6901529',
+    title: 'Trademark Application E-Register — Application No. 6901529',
+    subtitle: 'Trademark Application Filed – NWI Device (NOT FOR LEGAL USE)',
+    description:
+      'Trade Marks Registry e-Register extract as on 12/03/2025 showing status "Send To Vienna" for "NWI with device" under Class 20 (residential address, email, and attorney address redacted for privacy).',
+    thumbSrc: '/documents/trademark/nwi-trademark-application-6901529-thumb.webp',
+    documentSrc: '/documents/trademark/nwi-trademark-application-6901529.jpg',
+    downloadName: 'NWI-Trademark-Application-6901529-Status-Reference.jpg',
+    docRole: 'Trademark E-Register',
+  } as DocumentPreviewItem,
+};
+
+export const completedProjectCertifications: CompletedProjectCertification[] = [
+  {
+    id: 'aiims-jodhpur',
+    shortName: 'AIIMS Jodhpur',
+    projectTitle: 'C/o Type V Quarters, AIIMS Jodhpur',
+    issuingContractor: 'Kanwarji Construction Co.',
+    workCategory: 'Modular Kitchen, Wardrobe & Vanity',
+    actualCompletionDate: '30 June 2023',
+    completionYear: '2023',
+    completionCertificateDate: '19 December 2024',
+    certificateYear: '2024',
+    certifiedWorkValue: '₹5,31,59,700',
+    certifiedWorkValueShort: '₹5.31 Crore',
+    purchaseOrderSummary: 'Supporting Purchase Order dated 19 November 2021 for Rs. 6.00 Crore ± 10% (96 flats, per B.O.Q.)',
+    overview:
+      'Executed factory-made modular kitchens, wardrobes, and vanity counters for Type-V residential quarters at AIIMS Jodhpur as sub-contractor to M/s. Kanwarji Construction Co., completed 30 June 2023 with zero liquidated damages (NILL).',
+    featuredOnHomepage: true,
+    primaryCertificate: {
+      id: 'aiims-completion-cert',
+      title: 'AIIMS Jodhpur — Completion Certificate (19 December 2024)',
+      subtitle: 'Issued by Kanwarji Construction Co. · Certified Value ₹5,31,59,700',
+      description:
+        'Original Completion Certificate (Ref: KCC/Completion/Jodhpur/Fri.(iii)) certifying execution of Modular Kitchen, Wardrobe and Vanity amounting to Rs. 5,31,59,700.00 at C/o Type V, Quarter at AIIMS, Jodhpur.',
+      thumbSrc: '/documents/projects/aiims-jodhpur/kanwarji-completion-certificate-thumb.webp',
+      documentSrc: '/documents/projects/aiims-jodhpur/kanwarji-completion-certificate.jpg',
+      downloadName: 'AIIMS-Jodhpur-Completion-Certificate-Kanwarji.jpg',
+      docRole: 'Completion Certificate',
+    },
+    supportingDocuments: [
+      {
+        id: 'aiims-completion-cert-gallery',
+        title: 'Completion Certificate (19 Dec 2024)',
+        subtitle: 'Ref: KCC/Completion/Jodhpur/Fri.(iii)',
+        description:
+          'Certifies satisfactory execution of Modular Kitchen, Wardrobe and Vanity amounting to Rs. 5,31,59,700.00 by M/s. Neelkanth Wood Industries.',
+        thumbSrc: '/documents/projects/aiims-jodhpur/kanwarji-completion-certificate-thumb.webp',
+        documentSrc: '/documents/projects/aiims-jodhpur/kanwarji-completion-certificate.jpg',
+        downloadName: 'AIIMS-Jodhpur-Completion-Certificate-Kanwarji.jpg',
+        docRole: 'Completion Certificate',
+      },
+      {
+        id: 'aiims-form-g',
+        title: 'Work Experience Certificate — Form G (19 Dec 2024)',
+        subtitle: 'Ref: KCC/AIIMS/Jodhpur/Fri.(i) · 2 Basement + 8 Storey (26.00 m)',
+        description:
+          'Formal Form-G Work Experience Certificate documenting Agreement Amount ₹5,40,00,000.00, Cost of Work on Completion ₹5,31,59,700.00, Actual Completion 30 June 2023, NILL delay compensation, and Performance Report grades.',
+        thumbSrc: '/documents/projects/aiims-jodhpur/kanwarji-work-experience-form-g-thumb.webp',
+        documentSrc: '/documents/projects/aiims-jodhpur/kanwarji-work-experience-form-g.jpg',
+        downloadName: 'AIIMS-Jodhpur-Form-G-Work-Experience.jpg',
+        docRole: 'Work Experience (Form-G)',
+      },
+      {
+        id: 'aiims-po-2021',
+        title: 'Purchase Order (19 November 2021)',
+        subtitle: 'Ref: KCC/P.O./Jodhpur/Fri.(i) · Order Value ₹6.00 Crore ± 10%',
+        description:
+          'Initial Purchase Order issued on 19 November 2021 for Modular Cabinet, Modular Kitchen, Vanity counters, Sliding doors, and Wire Mesh Door across 96 flats (shown as a PO record distinct from the ₹5,31,59,700 certified completion figure).',
+        thumbSrc: '/documents/projects/aiims-jodhpur/kanwarji-purchase-order-2021-thumb.webp',
+        documentSrc: '/documents/projects/aiims-jodhpur/kanwarji-purchase-order-2021.jpg',
+        downloadName: 'AIIMS-Jodhpur-Purchase-Order-19-Nov-2021.jpg',
+        docRole: 'Purchase Order',
+      },
+    ],
+    formGAssessment: {
+      issuingAuthority: 'M/s. Kanwarji Construction Co. (Form-G Work Experience Certificate, dated 19.12.2024)',
+      agreementAmount: '₹5,40,00,000.00',
+      startDate: '4 April 2022',
+      stipulatedCompletion: '21 December 2022',
+      actualCompletion: '30 June 2023 (Delay Compensation Levied: NILL)',
+      ratings: [
+        { metric: 'Quality of Work', grade: 'Very Good' },
+        { metric: 'Resourcefulness', grade: 'Outstanding' },
+        { metric: 'Financial Soundness', grade: 'Outstanding' },
+        { metric: 'Technical Proficiency', grade: 'Very Good' },
+        { metric: 'General Behaviour', grade: 'Outstanding' },
+      ],
+    },
+  },
+  {
+    id: 'iiser-bhopal',
+    shortName: 'IISER Bhopal',
+    projectTitle: 'IISER College, Bhopal',
+    issuingContractor: 'MIA Construction Pvt. Ltd.',
+    workCategory: 'Modular Kitchen & Wardrobe',
+    actualCompletionDate: '30 November 2023',
+    completionYear: '2023',
+    completionCertificateDate: '19 September 2024',
+    certificateYear: '2024',
+    certifiedWorkValue: '₹2,28,85,800',
+    certifiedWorkValueShort: '₹2.28 Crore',
+    purchaseOrderSummary: 'Separate Purchase Order dated 01 March 2023: ₹2,64,41,440.00 incl. 18% GST (6,400 sqft Kitchen + 8,700 sqft Cupboard)',
+    overview:
+      'Executed factory-made modular kitchens and wardrobes for M/s. MIA Construction Pvt. Ltd. at the IISER College campus project in Bhopal, completed on 30 November 2023 with final Completion Certificate issued 19 September 2024.',
+    featuredOnHomepage: true,
+    primaryCertificate: {
+      id: 'iiser-completion-cert',
+      title: 'IISER Bhopal — Completion Certificate (19 September 2024)',
+      subtitle: 'Issued by M I A Construction Pvt. Ltd. · Certified Value ₹2,28,85,800',
+      description:
+        'Original Completion Certificate certifying satisfactory completion on 30.11.2023 of making and supplying Modular Kitchen & Wardrobe at IISER, Bhopal amounting to Rs. 2,28,85,800/-.',
+      thumbSrc: '/documents/projects/iiser-bhopal/mia-completion-certificate-2024-thumb.webp',
+      documentSrc: '/documents/projects/iiser-bhopal/mia-completion-certificate-2024.jpg',
+      downloadName: 'IISER-Bhopal-Completion-Certificate-MIA.jpg',
+      docRole: 'Completion Certificate',
+    },
+    supportingDocuments: [
+      {
+        id: 'iiser-completion-cert-gallery',
+        title: 'Completion Certificate (19 September 2024)',
+        subtitle: 'Completed Work Date: 30.11.2023 · Value: ₹2,28,85,800',
+        description:
+          'Issued by M I A Construction Pvt. Ltd. certifying satisfactory completion of Modular Kitchen & Wardrobe work at IISER, Bhopal.',
+        thumbSrc: '/documents/projects/iiser-bhopal/mia-completion-certificate-2024-thumb.webp',
+        documentSrc: '/documents/projects/iiser-bhopal/mia-completion-certificate-2024.jpg',
+        downloadName: 'IISER-Bhopal-Completion-Certificate-MIA.jpg',
+        docRole: 'Completion Certificate',
+      },
+      {
+        id: 'iiser-po-2023',
+        title: 'Purchase Order (01 March 2023)',
+        subtitle: 'Order Value (Incl. GST): ₹2,64,41,440.00 (Separate from Certified Completion Value)',
+        description:
+          'Initial Purchase Order issued by M I A Construction Pvt. Ltd. on 01.03.2023 for factory-made Modular Kitchen (approx. 6,400 sqft) and Modular Cupboard (approx. 8,700 sqft). Site phone numbers redacted for privacy.',
+        thumbSrc: '/documents/projects/iiser-bhopal/mia-purchase-order-2023-thumb.webp',
+        documentSrc: '/documents/projects/iiser-bhopal/mia-purchase-order-2023.jpg',
+        downloadName: 'IISER-Bhopal-Purchase-Order-01-Mar-2023.jpg',
+        docRole: 'Purchase Order',
+      },
+    ],
+  },
+  {
+    id: 'cgewho-mohali',
+    shortName: 'CGEWHO Mohali Phase-II',
+    projectTitle: 'CGEWHO Housing Project, Mohali (Phase-II)',
+    issuingContractor: 'Kanwarji Construction Co.',
+    workCategory: 'Modular Kitchen, Wardrobe & TV Panel',
+    actualCompletionDate: 'Certified on 19 December 2024',
+    completionYear: '2024',
+    completionCertificateDate: '19 December 2024',
+    certificateYear: '2024',
+    certifiedWorkValue: '₹3,67,89,295',
+    certifiedWorkValueShort: '₹3.67 Crore',
+    purchaseOrderSummary: 'Work Order Ref: KCC/W.O./Mohali/Fri.(i) dated 31 March 2023 for ₹3,60,00,000 ± 5% (166 flats)',
+    overview:
+      'Executed modular kitchens, wardrobes, and TV panels across 166 flats for M/s. Kanwarji Construction Co. at the CGEWHO Housing Project in Mohali.',
+    featuredOnHomepage: false,
+    primaryCertificate: {
+      id: 'mohali-completion-cert',
+      title: 'CGEWHO Mohali — Completion Certificate (19 December 2024)',
+      subtitle: 'Ref: KCC/Completion/Mohali/Fri.(iv) · Value ₹3,67,89,295',
+      description:
+        'Completion Certificate issued by Kanwarji Construction Co. certifying execution of Modular Kitchen, Wardrobe and TV Panel amounting to Rs. 3,67,89,295.00.',
+      thumbSrc: '/documents/projects/additional-orders/kanwarji-mohali-completion-2024-thumb.webp',
+      documentSrc: '/documents/projects/additional-orders/kanwarji-mohali-completion-2024.jpg',
+      downloadName: 'CGEWHO-Mohali-Completion-Certificate-Kanwarji.jpg',
+      docRole: 'Completion Certificate',
+    },
+    supportingDocuments: [
+      {
+        id: 'mohali-completion-cert-gallery',
+        title: 'Completion Certificate (19 December 2024)',
+        subtitle: 'Ref: KCC/Completion/Mohali/Fri.(iv)',
+        description: 'Certifies execution amounting to Rs. 3,67,89,295.00 at CGEWHO Housing Project, Mohali.',
+        thumbSrc: '/documents/projects/additional-orders/kanwarji-mohali-completion-2024-thumb.webp',
+        documentSrc: '/documents/projects/additional-orders/kanwarji-mohali-completion-2024.jpg',
+        downloadName: 'CGEWHO-Mohali-Completion-Certificate-Kanwarji.jpg',
+        docRole: 'Completion Certificate',
+      },
+      {
+        id: 'mohali-wo-2023',
+        title: 'Work Order (31 March 2023)',
+        subtitle: 'Ref: KCC/W.O./Mohali/Fri.(i) · 166 Flats (₹3.60 Cr ± 5%)',
+        description: 'Original Work Order issued by Kanwarji Construction Co. for Cupboard, Modular Kitchen & TV Unit.',
+        thumbSrc: '/documents/projects/additional-orders/kanwarji-mohali-work-order-2023-thumb.webp',
+        documentSrc: '/documents/projects/additional-orders/kanwarji-mohali-work-order-2023.jpg',
+        downloadName: 'CGEWHO-Mohali-Work-Order-31-Mar-2023.jpg',
+        docRole: 'Work Order',
+      },
+    ],
+  },
+];
+
+export const additionalPurchaseOrders: PurchaseOrderReferenceItem[] = [
+  {
+    id: 'po-mia-iiser-bhopal',
+    issuingClient: 'MIA Construction Pvt. Ltd.',
+    projectName: 'IISER College, Bhopal (M.P.)',
+    documentType: 'Purchase Order',
+    referenceNo: 'Ref: Quotation dated 07.02.2023',
+    orderDate: '01 March 2023',
+    orderValue: '₹2,64,41,440.00 (incl. 18% GST)',
+    scopeSummary: 'Factory-made Modular Kitchen (6,400 sqft) and Modular Cupboard (8,700 sqft) with hardware & fittings.',
+    document: {
+      id: 'po-doc-mia',
+      title: 'MIA Construction Pvt. Ltd. — IISER Bhopal Purchase Order',
+      subtitle: 'Purchase Order dated 01 March 2023 (Site Phones Redacted)',
+      description: 'Purchase order record (distinct from final certified completion value of ₹2,28,85,800).',
+      thumbSrc: '/documents/projects/iiser-bhopal/mia-purchase-order-2023-thumb.webp',
+      documentSrc: '/documents/projects/iiser-bhopal/mia-purchase-order-2023.jpg',
+      downloadName: 'IISER-Bhopal-Purchase-Order-01-Mar-2023.jpg',
+      docRole: 'Purchase Order',
+    },
+  },
+  {
+    id: 'po-kanwarji-aiims-jodhpur',
+    issuingClient: 'Kanwarji Construction Co.',
+    projectName: '88/96 Nos. Type-V Quarters, AIIMS Jodhpur',
+    documentType: 'Purchase Order',
+    referenceNo: 'KCC/P.O./Jodhpur/Fri.(i)',
+    orderDate: '19 November 2021',
+    orderValue: '₹6.00 Crore ± 10% (BOQ Order Estimate)',
+    scopeSummary: 'Modular Cabinet, Modular Kitchen, Vanity counters, Sliding doors, and Wire Mesh Door across Type-V quarters.',
+    document: {
+      id: 'po-doc-kanwarji-aiims',
+      title: 'Kanwarji Construction Co. — AIIMS Jodhpur Purchase Order',
+      subtitle: 'Purchase Order dated 19 November 2021',
+      description: 'Purchase order record (separate from final certified completion certificate value of ₹5,31,59,700).',
+      thumbSrc: '/documents/projects/aiims-jodhpur/kanwarji-purchase-order-2021-thumb.webp',
+      documentSrc: '/documents/projects/aiims-jodhpur/kanwarji-purchase-order-2021.jpg',
+      downloadName: 'AIIMS-Jodhpur-Purchase-Order-19-Nov-2021.jpg',
+      docRole: 'Purchase Order',
+    },
+  },
+  {
+    id: 'po-cemindia-kasturba-2026',
+    issuingClient: 'Cemindia Projects Limited (formerly ITD Cementation India Limited)',
+    projectName: 'Redevelopment of GPRA Colony, Phase-I, Kasturba Nagar, New Delhi',
+    documentType: 'Purchase Order',
+    referenceNo: 'PO No.: DSI/4200135631',
+    orderDate: '05 January 2026',
+    orderValue: '₹91,56,800.00',
+    scopeSummary: 'Supply of 2nd Class Teak Wooden Door Frames (80 units, HSN 44182020).',
+    document: {
+      id: 'po-doc-cemindia',
+      title: 'Cemindia Projects Ltd. — Kasturba Nagar Purchase Order (05 Jan 2026)',
+      subtitle: 'PO No. DSI/4200135631 · 2nd Class Teak Wood Frames',
+      description: 'Purchase order record for wooden door frame supply (creator staff name redacted).',
+      thumbSrc: '/documents/projects/additional-orders/cemindia-kasturba-nagar-po-2026-thumb.webp',
+      documentSrc: '/documents/projects/additional-orders/cemindia-kasturba-nagar-po-2026.jpg',
+      downloadName: 'Cemindia-Kasturba-Nagar-PO-Jan-2026.jpg',
+      docRole: 'Purchase Order',
+    },
+  },
+  {
+    id: 'po-itd-kasturba-2024',
+    issuingClient: 'ITD Cementation India Limited',
+    projectName: 'Redevelopment of GPRA Colony, Phase-I, Kasturba Nagar, New Delhi',
+    documentType: 'Purchase Order',
+    referenceNo: 'PO No.: DSI/4200108477',
+    orderDate: '31 December 2024',
+    orderValue: '₹80,12,200.00',
+    scopeSummary: 'Supply of 70 M3 2nd Class Teak Wood Door Frames (12% moisture content spec, HSN 44182020).',
+    document: {
+      id: 'po-doc-itd',
+      title: 'ITD Cementation India Ltd. — Kasturba Nagar Purchase Order (31 Dec 2024)',
+      subtitle: 'PO No. DSI/4200108477 · 2nd Class Teak Wood Frames',
+      description: 'Purchase order record for kiln-dried teak wood door frames (creator staff name redacted).',
+      thumbSrc: '/documents/projects/additional-orders/itd-cementation-kasturba-po-2024-thumb.webp',
+      documentSrc: '/documents/projects/additional-orders/itd-cementation-kasturba-po-2024.jpg',
+      downloadName: 'ITD-Cementation-Kasturba-Nagar-PO-Dec-2024.jpg',
+      docRole: 'Purchase Order',
+    },
+  },
+  {
+    id: 'wo-kamladityya-nicf-2021',
+    issuingClient: 'Kamladityya Construction Pvt. Ltd.',
+    projectName: 'NICF Project, Ghitorni, New Delhi',
+    documentType: 'Work Order',
+    referenceNo: 'Ref: KCPL/NICF/GHITORNI/WO/Ward robe Work/00958',
+    orderDate: '20 January 2021',
+    orderValue: 'Per Measured Execution (BOQ)',
+    scopeSummary: 'Providing and fixing wardrobes in Type-II, III, IV & IV(spl) blocks using 18mm prelaminated board.',
+    document: {
+      id: 'wo-doc-kcpl',
+      title: 'Kamladityya Construction Pvt. Ltd. — NICF Ghitorni Work Order (20 Jan 2021)',
+      subtitle: 'Ref: KCPL/NICF/GHITORNI/WO/00958',
+      description: 'Work order record for wardrobe execution at NICF Ghitorni (personal/3rd-party contact details redacted).',
+      thumbSrc: '/documents/projects/additional-orders/kamladityya-nicf-ghitorni-wo-2021-thumb.webp',
+      documentSrc: '/documents/projects/additional-orders/kamladityya-nicf-ghitorni-wo-2021.jpg',
+      downloadName: 'Kamladityya-NICF-Ghitorni-Work-Order-2021.jpg',
+      docRole: 'Work Order',
+    },
+  },
+];
+
 export const companyProfileDocument: DocumentPreviewItem = {
   id: 'nwi-company-profile-scope',
   title: 'NEELKANTH WOOD INDUSTRIES / NWI HOMES™ — Company Profile & Scope of Work',
   subtitle: 'Official Company Brochure Extract',
   description:
-    'Supplied profile sheet detailing Why Choose Us pillars, 10-stage end-to-end Scope of Work workflow, GSTIN, MSME Udyam, and Mundka facility contact details.',
+    'Supplied profile sheet detailing Why Choose Us pillars, 10-stage end-to-end Scope of Work workflow, MSME Udyam, and Mundka facility contact details.',
   thumbSrc: '/documents/company/nwi-company-profile-scope-thumb.webp',
   documentSrc: '/documents/company/nwi-company-profile-scope.jpg',
   downloadName: 'NWI-HOMES-Company-Profile-Scope-of-Work.jpg',
@@ -274,37 +676,6 @@ export const companyCertificates: CertificateRecord[] = [
     documentSrc: '/documents/certifications/aiota-compliance.jpg',
     downloadName: 'NWI-Neelkanth-Wood-Industries-AIOTA.jpg',
     published: true,
-  },
-  // Unpublished placeholders kept cleanly in admin/content structure until original scans/PDFs are supplied:
-  {
-    id: 'gst-registration-certificate',
-    title: 'GST Registration Certificate (GSTIN: 07AMVPM786H1Z3)',
-    subtitle: 'Statutory Tax Registration — Pending Original Document Upload',
-    issuingAuthority: 'Goods and Services Tax Network (Government of India)',
-    certificateNumber: '07AMVPM786H1Z3',
-    issueDate: 'Pending Upload',
-    validUntil: 'Active Registration',
-    scope: 'NEELKANTH WOOD INDUSTRIES',
-    description: 'Original GST registration document scan is not yet supplied and remains unpublished.',
-    thumbSrc: '',
-    documentSrc: '',
-    downloadName: '',
-    published: false,
-  },
-  {
-    id: 'msme-udyam-certificate',
-    title: 'MSME Udyam Registration Certificate (DL-06-0069399)',
-    subtitle: 'Ministry of MSME Registration — Pending Original Document Upload',
-    issuingAuthority: 'Ministry of Micro, Small & Medium Enterprises',
-    certificateNumber: 'DL-06-0069399',
-    issueDate: 'Pending Upload',
-    validUntil: 'Active Registration',
-    scope: 'NEELKANTH WOOD INDUSTRIES',
-    description: 'Original MSME Udyam certificate PDF/scan is not yet supplied and remains unpublished.',
-    thumbSrc: '',
-    documentSrc: '',
-    downloadName: '',
-    published: false,
   },
 ];
 
