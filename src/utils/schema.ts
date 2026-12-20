@@ -51,7 +51,7 @@ export function buildOrganizationAndLocalBusinessGraph(extraNodes: Array<Record<
     '@type': 'HomeAndConstructionBusiness',
     '@id': `${baseUrl}/#localbusiness`,
     name: `${siteConfig.brandName} — ${siteConfig.companyName}`,
-    image: `${baseUrl}/images/gbp/kitchen-granite-hero.webp`,
+    image: `${baseUrl}/images/hero-kitchen.webp`,
     url: `${baseUrl}/`,
     telephone: siteConfig.phones.map((p) => p.display),
     address: orgNode.address,

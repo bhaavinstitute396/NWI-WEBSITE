@@ -311,7 +311,7 @@ export function HomePage() {
         title={`${siteConfig.brandName} — Modular Kitchens, Wardrobes & Doors | ${siteConfig.companyName}`}
         description={`Bespoke modular kitchens, wardrobes, designer flush doors, wooden & panel doors, door frames, wire mesh shutters, vanity units & office furniture by ${siteConfig.brandName} (${siteConfig.companyName}), Mundka, New Delhi.`}
         canonicalPath="/"
-        ogImage="/images/gbp/kitchen-granite-hero.webp"
+        ogImage="/images/hero-kitchen.webp"
         structuredData={structuredData}
       />
 
@@ -324,14 +324,14 @@ export function HomePage() {
         {/* Stationary Sticky Kitchen Image Stage */}
         <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
           <ResponsiveImage
-            src="/images/gbp/kitchen-granite-hero.jpg"
-            alt="Bespoke NWI HOMES™ modular kitchen site installation with granite waterfall island and handleless cabinetry"
-            width={1280}
-            height={960}
+            src="/images/hero-kitchen.png"
+            alt="Modern architectural bespoke modular kitchen crafted by NWI HOMES"
+            width={1376}
+            height={768}
             sizes="100vw"
             loading="eager"
             decoding="async"
-            className="af-hero-image w-full h-full object-cover object-center"
+            className="af-hero-image w-full h-full object-cover"
           />
           <div
             ref={heroOverlayRef}
